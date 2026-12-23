@@ -1,11 +1,10 @@
-// Ambient scenery for each chapter, in the "Erghad Afewo" grammar: one light
-// source, a low wide horizon, a few silhouettes, big empty colour. Stillness is
-// part of the style, so each chapter carries one quiet loop at most:
+// Ambient scenery for each section, in the "Erghad Afewo" grammar: one light
+// source, a low wide horizon, a few silhouettes, big empty colour. All of it is still:
 //   proof   - road blue: a high sun, a walker on the far ridge
 //   tafilalt- magenta dusk: low coral sun, an acacia on the ridge
 //   okla    - night green: the black eclipse sun, steam off the plate
 //   wa3i    - alarm red: questions hanging in the red air
-//   method  - magenta: wind across the road, tracks behind the convoy
+//   method  - magenta: haze over the road, tracks behind the convoy
 //   notes   - tent indigo: the night circle, a lamp in the tent door
 //   offer   - amber noon: sun and acacia
 //   faq     - amber: one figure resting on a mound, looking at the horizon
@@ -14,60 +13,52 @@
 import { rng } from './seam-art.js';
 import { land, sun, haze, figure, sitter, acacia, tent, moundPath } from './film-props.js';
 
-const pct = (v) => `${v.toFixed(1)}%`;
-const sec = (v) => `${v.toFixed(2)}s`;
 const vars = (o) => Object.entries(o).map(([k, v]) => `--${k}:${v}`).join(';');
 
 // ---------- Ch. 03: road blue ----------
 export const roadSun = () => `
   ${sun(80, 16, 'clamp(80px, 9vw, 150px)')}
   ${haze([[8, 70, '40vw', '16vw', 'haze-2'], [70, 64, '34vw', '12vw']])}
-  ${land(3, { far: 150, near: 236, props: figure(1180, 160, 120, { lean: -2 }) })}`;
+  ${land(3, { far: 150, near: 236, props: figure(1180, 192, 62, { lean: -2 }) })}`;
 
 // ---------- Tafilalt: magenta dusk ----------
 export const duskSun = () => `
   ${sun(84, 12, 'clamp(150px, 20vw, 320px)')}
   ${haze([[60, 58, '44vw', '14vw'], [-6, 74, '36vw', '12vw', 'haze-2']])}
-  ${land(5, { far: 110, near: 214, rim: true, props: acacia(1230, 128, 170) })}`;
+  ${land(5, { far: 210, near: 256, rim: true, props: acacia(1412, 260, 80) })}`;
 
 // ---------- Okla: night green, steam off the plate ----------
 function wisps() {
   return [0, 1, 2].map((i) => {
     const x = 70 + i * 70;
-    return `<path class="wisp" pathLength="100" style="${vars({ dl: sec(-i * 1.7) })}" d="M${x} 400 C${x - 40} 330 ${x + 50} 290 ${x + 10} 220 S${x - 30} 120 ${x + 20} 30"/>`;
+    return `<path class="wisp" d="M${x} 400 C${x - 40} 330 ${x + 50} 290 ${x + 10} 220 S${x - 30} 120 ${x + 20} 30"/>`;
   }).join('');
 }
 
 export const greenSun = () => `
-  ${sun(18, 12, 'clamp(70px, 8vw, 130px)', 'eclipse')}
+  ${sun(84, 7, 'clamp(70px, 8vw, 130px)', 'eclipse')}
   ${haze([[50, 70, '50vw', '14vw', 'haze-2']])}
-  <div class="steam" data-px="10"><svg viewBox="0 0 360 420">${wisps()}</svg></div>
-  ${land(9, { far: 170, near: 240 })}`;
+  <div class="steam"><svg viewBox="0 0 360 420">${wisps()}</svg></div>
+  ${land(9, { far: 210, near: 258 })}`;
 
 // ---------- Wa3i: alarm red, questions in the air ----------
-// [glyph, size rem, x %, y %, style, depth]; one hot question, the rest pale
+// [glyph, size rem, x %, y %, style]; one hot question, the rest pale
+// x and y are within the fan's half (.qs), so no glyph ever crosses the story
 const QUESTIONS = [
-  ['?', 22, 58, 4, 'outline', 1.2], ['؟', 9, 8, 10, 'pale', 0.6], ['?', 5, 44, 30, 'pale', 0.3],
-  ['؟', 16, 78, 52, 'outline', 1], ['?', 7, 2, 66, 'pale', 0.5], ['?', 12, 36, 74, 'hot', 0.8],
-  ['؟', 4, 92, 18, 'pale', 0.25],
+  ['?', 16, 70, 0, 'outline'], ['؟', 8, 4, 4, 'pale'], ['?', 5, 44, 3, 'pale'],
+  ['؟', 10, 86, 62, 'outline'], ['?', 7, 2, 70, 'pale'], ['?', 6, 40, 82, 'hot'],
+  ['؟', 4, 1, 36, 'pale'],
 ];
 
 export function alarmSky() {
-  const rnd = rng(41);
-  const qs = QUESTIONS.map(([g, size, x, y, kind, depth]) => `<span class="q q--${kind}" data-depth="${depth}" data-px="${(depth * 26).toFixed(0)}" style="${vars({
-    size: `${size}rem`, x: `${x}%`, y: `${y}%`, d: sec(6 + rnd() * 4), dl: sec(-rnd() * 6),
+  const qs = QUESTIONS.map(([g, size, x, y, kind]) => `<span class="q q--${kind}" style="${vars({
+    size: `${size}rem`, x: `${x}%`, y: `${y}%`,
   })}">${g}</span>`).join('');
-  return `${qs}${land(13, { far: 190, near: 250 })}`;
+  return `<div class="qs">${qs}</div>${land(13, { far: 210, near: 258 })}`;
 }
 
-// ---------- Ch. 04: wind on the road ----------
-export function wind() {
-  const rnd = rng(29);
-  const gusts = Array.from({ length: 10 }, () => `<span class="gust" style="${vars({
-    y: pct(4 + rnd() * 70), w: `${(8 + rnd() * 16).toFixed(0)}vw`, d: sec(6 + rnd() * 6), dl: sec(-rnd() * 11),
-  })}"></span>`).join('');
-  return `${haze([[70, 10, '40vw', '16vw', 'haze-2']])}${gusts}`;
-}
+// ---------- method: haze over the road ----------
+export const wind = () => haze([[70, 10, '40vw', '16vw', 'haze-2']]);
 
 export function trail() {
   return '<svg viewBox="0 0 1000 14" preserveAspectRatio="none"><path d="M0 3 H1000"/><path d="M0 11 H1000"/></svg>';
@@ -76,8 +67,11 @@ export function trail() {
 // ---------- Ch. 09: tent indigo, the night circle ----------
 function stars(seed, n, h = 600) {
   const rnd = rng(seed);
-  const dots = Array.from({ length: n }, () => `<circle class="tw" style="${vars({ d: sec(3 + rnd() * 4), dl: sec(-rnd() * 6) })}" cx="${(rnd() * 1000).toFixed(0)}" cy="${(rnd() * h).toFixed(0)}" r="${(0.6 + rnd() * 1.4).toFixed(1)}"/>`).join('');
-  return `<svg class="stars" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" data-px="8"><g fill="var(--sun)">${dots}</g></svg>`;
+  const dots = Array.from({ length: n }, () => {
+    rnd(); rnd(); // two draws kept so the stars stay where they were
+    return `<circle cx="${(rnd() * 1000).toFixed(0)}" cy="${(rnd() * h).toFixed(0)}" r="${(0.6 + rnd() * 1.4).toFixed(1)}"/>`;
+  }).join('');
+  return `<svg class="stars" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"><g fill="var(--sun)">${dots}</g></svg>`;
 }
 
 export const tentNight = () => `
@@ -105,7 +99,7 @@ const YAZ_PATH = 'M0 -70 L0 70 M-46 -70 L-30 -36 L0 -24 L30 -36 L46 -70 M-46 70 
 
 function yaz() {
   const pts = YAZ.map(([x, y]) => `<circle class="yaz__star" cx="${x}" cy="${y}" r="2.6"/>`).join('');
-  return `<div class="yaz" data-px="14"><svg viewBox="-60 -84 120 168"><path class="yaz__line" pathLength="1" d="${YAZ_PATH}"/>${pts}</svg></div>`;
+  return `<div class="yaz"><svg viewBox="-60 -84 120 168"><path class="yaz__line" pathLength="1" d="${YAZ_PATH}"/>${pts}</svg></div>`;
 }
 
 export function finale() {
@@ -116,9 +110,9 @@ export function finale() {
     const side = i % 2 ? -1 : 1;
     const x = 300 - row * 34 + rnd() * 10;
     const y = 120 + side * row * 18 + rnd() * 10;
-    return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${(0.8 + rnd() * 0.5).toFixed(2)})"><path class="bird" style="animation-delay:${(-rnd()).toFixed(2)}s" d="M-18 0 Q-9 -10 0 0 Q9 -10 18 0 Q9 -4 0 4 Q-9 -4 -18 0Z"/></g>`;
+    return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${(0.8 + rnd() * 0.5).toFixed(2)})"><path d="M-18 0 Q-9 -10 0 0 Q9 -10 18 0 Q9 -4 0 4 Q-9 -4 -18 0Z"/></g>`;
   }).join('');
-  return `${stars(83, 50, 380)}${yaz()}<div class="flock" data-px="20"><svg viewBox="0 0 340 240"><g fill="var(--land-near)">${birds}</g></svg></div>`;
+  return `${stars(83, 50, 380)}${yaz()}<div class="flock"><svg viewBox="0 0 340 240"><g fill="var(--land-near)">${birds}</g></svg></div>`;
 }
 
 export const AMBIENT = { roadSun, duskSun, greenSun, alarmSky, wind, trail, tentNight, noon, rest, finale };

@@ -48,9 +48,9 @@ export function land(seed, { far = 120, near = 200, props = '', front = '', rim 
   </svg>`;
 }
 
-// the one light source; its halo breathes (css/scenery.css)
+// the one light source, with a soft halo (css/scenery.css)
 export const sun = (x, y, size, kind = '') =>
-  `<div class="s-sun${kind ? ` s-sun--${kind}` : ''}" data-px="14" style="--x:${x}%;--y:${y}%;--size:${size}"></div>`;
+  `<div class="s-sun${kind ? ` s-sun--${kind}` : ''}" style="--x:${x}%;--y:${y}%;--size:${size}"></div>`;
 
 // out-of-focus dust blobs, never behind body copy
 export const haze = (list) => list.map(([x, y, w, h, c = 'haze']) =>

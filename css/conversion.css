@@ -29,3 +29,6 @@
   .sent__actions .btn { flex: 1 1 100%; justify-content: center; }
   .cta__chat .btn { width: 100%; justify-content: center; }
 }
+
+/* smallest phones: the whole address stays visible */
+@media (max-width: 400px) { .sent .sent__address { width: 100%; padding-inline: .5rem; font-size: .82rem; letter-spacing: 0; } }

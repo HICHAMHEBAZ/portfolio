@@ -1,0 +1,159 @@
+/* ---------- ads harness: a near-black data room with one lime ---------- */
+[data-grade="harness"] {
+  --sky-1: #080806; --sky-2: #080806; --sky-3: #080806; --land-near: #0e100c; --land-far: #1b1e17;
+  --hot: #d8ff5e; --sun: #d8ff5e; --haze: #2c2f2a; --haze-2: #2c2f2a; --halo: transparent;
+  --bg: #080806; --fg: #f4f6f5; --fg-dim: #b3b6b1; --accent: var(--hot); --on-hot: #080806;
+  --rule: #2c2f2a; --kicker: #080806; --numeral: #1b1e17; --dt: none; --blend: normal;
+  background: #080806;
+}
+.harness { padding: clamp(3rem, 1rem + 3.5vw, 4.5rem) var(--gutter); overflow: hidden; }
+.harness .chapter-head { margin-bottom: clamp(1.5rem, 2.4vw, 2.2rem); }
+.harness__body { max-width: var(--max); margin: 0 auto; }
+
+/* one left rail for the beat names, so the story reads straight down */
+.hn-beat {
+  --rail: 15rem;
+  display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: clamp(1.5rem, 3.5vw, 3rem);
+  padding: clamp(1.25rem, 1.8vw, 1.6rem) 0; border-top: 1px solid var(--rule);
+}
+.hn-beat p { margin: 0; }
+.hn-label { display: flex; align-items: center; gap: .55rem; align-self: start; margin: 0; font: 700 .75rem/1.4 var(--font-body); letter-spacing: .2em; text-transform: uppercase; }
+.hn-label::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--hot); }
+
+/* 1. problem */
+.hn-problem { display: grid; grid-template-columns: 1fr 1fr; }
+.hn-problem > div + div { border-left: 1px solid var(--rule); padding-left: 2rem; }
+.hn-problem > div:first-child { padding-right: 2rem; }
+.hn-problem h4 { margin: 0 0 .2rem; font: 800 1.3rem/1.2 var(--font-display); }
+.hn-problem > div p { max-width: 38ch; color: var(--fg-dim); }
+.hn-problem .hn-problem__both { grid-column: 1 / -1; margin-top: .9rem; padding-top: .8rem; border-top: 1px solid var(--rule); }
+
+/* 2. idea: the one loud line */
+.hn-beat--idea { padding-block: clamp(1.8rem, 2.6vw, 2.4rem); }
+.hn-beat--idea .hn-label { padding-top: .7rem; }
+.hn-statement { max-width: 23ch; font: 800 clamp(2.05rem, 1rem + 3vw, 3.7rem)/1.06 var(--font-display); font-variation-settings: 'opsz' 144; letter-spacing: -.025em; text-wrap: balance; }
+.hn-beat .hn-idea__body { margin-top: .8rem; font-size: 1.2rem; color: var(--fg-dim); }
+.hn-idea__body strong { color: var(--fg); white-space: nowrap; border-bottom: 3px solid var(--hot); }
+
+/* 3. result */
+.hn-beat--result { grid-template-areas: 'label head' 'notes chart'; grid-template-rows: auto 1fr; row-gap: 1.1rem; }
+.hn-beat--result > .hn-label { grid-area: label; padding-top: .55rem; }
+.hn-result__head { grid-area: head; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .4rem 1.5rem; }
+.hn-result__head h3 { grid-column: 1 / -1; font: 800 var(--text-h3)/1.1 var(--font-display); letter-spacing: -.015em; text-wrap: balance; }
+.hn-result__head p { color: var(--fg-dim); }
+.hn-key { display: flex; gap: 1.4rem; font-size: .9rem; }
+.hn-key li { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
+.hn-result__chart { grid-area: chart; min-width: 0; }
+.hn-result__notes { grid-area: notes; align-self: start; padding-top: 26px; }
+.hn-reading { font: 600 1.3rem/1.35 var(--font-display); }
+.hn-result__notes .hn-caveat { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .94rem; line-height: 1.55; color: var(--fg-dim); }
+
+.hn-plot { --label: 15rem; position: relative; }
+.hn-row, .hn-scale { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); }
+.hn-row { border-top: 1px solid var(--rule); }
+.hn-row:last-of-type { border-bottom: 1px solid var(--rule); }
+.hn-row__label { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding-right: 1.2rem; font-size: .94rem; line-height: 1.3; }
+.hn-row__count { color: var(--fg-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* past the line the ground lifts a little; the dashes are the line itself */
+.hn-strip, .hn-scale--top .hn-scale__track {
+  background:
+    repeating-linear-gradient(180deg, var(--fg-dim) 0 6px, transparent 6px 10px) var(--line) 0 / 1.5px 100% no-repeat,
+    linear-gradient(90deg, transparent var(--line), rgb(244 246 245 / .05) var(--line));
+}
+.hn-strip { position: relative; height: var(--h, 44px); }
+.hn-scale__track { position: relative; }
+.hn-scale--top .hn-scale__track { height: 26px; }
+.hn-linename { position: absolute; left: calc(var(--line) + .55rem); top: 3px; font-size: .8rem; font-weight: 700; line-height: 1.4; }
+.hn-scale--axis .hn-scale__track { height: 48px; }
+.hn-tick { position: absolute; left: var(--x); top: 7px; translate: -50% 0; font-size: .75rem; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
+.hn-tick::before { content: ''; position: absolute; left: 50%; top: -7px; width: 1px; height: 5px; background: var(--fg-dim); }
+.hn-axis { position: absolute; right: 0; bottom: 0; font-size: .8rem; color: var(--fg-dim); }
+
+.hn-hit {
+  position: absolute; left: var(--x); top: calc(50% + var(--dy, 0px)); translate: -50% -50%;
+  display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: none;
+}
+.hn-hit:focus-visible { outline-offset: -2px; z-index: 2; }
+.hn-dot { display: block; flex: none; width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg); transition: scale .15s; }
+.hn-dot--past { background: var(--hot); }
+.hn-dot--not { border: 2px solid var(--fg-dim); }
+.hn-hit.is-lit { z-index: 1; }
+.hn-hit.is-lit .hn-dot { scale: 1.35; box-shadow: 0 0 0 2px var(--fg); }
+.hn-direct { position: absolute; right: calc(100% - var(--x) + 12px); top: calc(50% + var(--dy, 0px)); translate: 0 -50%; font-size: .85rem; font-weight: 700; white-space: nowrap; pointer-events: none; }
+.hn-tip {
+  position: absolute; left: var(--tx); top: var(--ty); z-index: 3; translate: -50% calc(-100% - 14px);
+  padding: .45rem .7rem; border-radius: var(--radius); background: var(--fg); color: var(--bg);
+  font-size: .86rem; font-weight: 600; line-height: 1.3; white-space: nowrap; pointer-events: none;
+}
+.hn-tip[hidden] { display: none; }
+
+.hn-numbers { margin-top: .4rem; }
+.hn-numbers summary { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; cursor: pointer; font-weight: 600; list-style: none; }
+.hn-numbers summary::-webkit-details-marker { display: none; }
+.hn-numbers summary::before { content: '+'; width: 1rem; font-size: 1.3rem; line-height: 1; }
+.hn-numbers[open] summary::before { content: '\2212'; }
+.hn-numbers table { width: 100%; margin-top: .6rem; border-collapse: collapse; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.hn-numbers th, .hn-numbers td { padding: .55rem .5rem; border-bottom: 1px solid var(--rule); text-align: right; font-weight: 400; vertical-align: bottom; }
+.hn-numbers th:first-child { text-align: left; padding-left: 0; }
+.hn-numbers thead th { color: var(--fg-dim); font-size: .8rem; }
+
+/* 4. what you get */
+.hn-beat--gives .hn-label { padding-top: .2rem; }
+.hn-steps { display: flex; align-items: center; gap: 1.2rem; font: 600 1.15rem/1.4 var(--font-display); }
+.hn-steps li { display: flex; align-items: center; gap: 1.2rem; }
+.hn-steps li:not(:last-child) { flex: none; }
+.hn-steps li:last-child { flex: 0 1 25rem; }
+.hn-steps svg { width: 36px; height: 18px; color: var(--fg-dim); }
+.hn-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.2rem; }
+.hn-actions .btn { min-height: 48px; }
+.harness .hn-try { background: var(--hot); color: var(--on-hot); }
+.harness .hn-try::before { background: var(--fg); }
+.hn-logo { margin-left: auto; }
+.hn-beat .hn-micro { margin-top: .8rem; font-size: .94rem; color: var(--fg-dim); }
+
+@media (max-width: 1180px) {
+  .hn-beat { --rail: 12rem; }
+  .hn-plot { --label: 13rem; }
+  .hn-row__label { font-size: .9rem; padding-right: .8rem; }
+  .hn-steps { gap: .8rem; font-size: 1.05rem; }
+  .hn-steps li { gap: .8rem; }
+}
+/* narrow: everything stacks, and the reading follows the plot */
+@media (max-width: 960px) {
+  .hn-beat { grid-template-columns: minmax(0, 1fr); row-gap: 1.3rem; }
+  .hn-beat--idea .hn-label, .hn-beat--result > .hn-label, .hn-beat--gives .hn-label { padding-top: 0; }
+  .hn-beat--result { grid-template-areas: 'label' 'head' 'chart' 'notes'; grid-template-rows: none; }
+  .hn-result__notes { padding-top: 0; max-width: 40rem; }
+  .hn-steps { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .hn-steps li { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .hn-steps li:not(:last-child), .hn-steps li:last-child { flex: none; max-width: 24rem; }
+  .hn-steps svg { width: 18px; rotate: 90deg; }
+}
+@media (max-width: 600px) {
+  .hn-problem { grid-template-columns: 1fr; }
+  .hn-problem > div:first-child { padding-right: 0; }
+  .hn-problem > div + div { margin-top: .9rem; padding: .9rem 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .hn-result__head { grid-template-columns: minmax(0, 1fr); }
+  .hn-key { margin-top: .5rem; }
+  .hn-row, .hn-scale { grid-template-columns: minmax(0, 1fr); }
+  .hn-scale > span { display: none; }
+  .hn-numbers table { font-size: .88rem; }
+  .hn-numbers th, .hn-numbers td { padding-inline: .25rem; }
+  .hn-numbers td { white-space: nowrap; }
+  .hn-row__label { justify-content: flex-start; padding: .4rem 0 0; }
+  .harness { padding-block: 2.5rem; }
+  .hn-beat { row-gap: 1rem; padding-block: 1.2rem; }
+  .hn-beat--idea { padding-block: 1.5rem; }
+  .hn-statement { font-size: 2rem; }
+  .hn-result__head p { line-height: 1.45; }
+  /* steps read as a list, each arrow beside its line */
+  .hn-steps li { flex-direction: row; align-items: center; gap: .6rem; }
+  .hn-steps li:not(:last-child), .hn-steps li:last-child { max-width: none; }
+  .hn-steps li:not(:first-child) svg { flex: none; width: 18px; rotate: none; }
+  .hn-steps li:first-child { padding-left: calc(18px + .6rem); }
+  .hn-tick--wide { display: none; }
+  .hn-actions .btn { flex: 1 1 auto; justify-content: center; padding-inline: .8rem; white-space: nowrap; }
+  .hn-dot { width: 9px; height: 9px; }
+  .hn-logo { margin: .2rem 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hn-dot { transition: none; } }

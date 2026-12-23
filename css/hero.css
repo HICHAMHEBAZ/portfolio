@@ -15,7 +15,10 @@
    is shaded a touch deeper and they read in bone */
 .hero__stage::after {
   content: ''; position: absolute; z-index: 0; inset: auto 0 0; height: 42%; pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgb(29 20 44 / .4) 70%, rgb(29 20 44 / .6));
+  /* the corner shade is for the description; it fades out before the figure */
+  background:
+    radial-gradient(42% 56% at 0% 58%, rgb(29 20 44 / .5) 45%, transparent),
+    linear-gradient(180deg, transparent, rgb(29 20 44 / .4) 70%, rgb(29 20 44 / .6));
 }
 
 /* corner chrome, not cinema bars: the frame runs edge to edge like a slide */
@@ -24,8 +27,6 @@
 .letterbox--bottom { bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 var(--gutter); font-size: .82rem; }
 .credits-row { display: flex; flex-wrap: wrap; gap: .4rem 2.2rem; color: var(--bone-dim); }
 .credits-row b { font: italic 800 1.2rem var(--font-display); color: var(--film-amber); margin-right: .35rem; }
-
-.hero__slate { position: absolute; z-index: 2; left: var(--gutter); top: calc(72px + clamp(1.2rem, 4vh, 2.4rem)); margin: 0; }
 
 /* ---------- the quote, set around the figure ---------- */
 .hero__title { font: 800 var(--text-quote)/.95 var(--font-display); font-variation-settings: 'opsz' 144; letter-spacing: -.03em; color: var(--fg); }
@@ -70,13 +71,14 @@
   .hero__stage::after { inset: auto 0 0; height: 72%; filter: none; background: linear-gradient(180deg, transparent 0%, rgb(29 20 44 / .7) 24%, rgb(29 20 44 / .92) 100%); }
   .letterbox { height: 56px; }
   .letterbox--top { height: 72px; }
-  .credits-row { font-size: .72rem; gap: .2rem 1rem; }
-  .credits-row li:nth-child(2) { display: none; }
-  .hero__slate { display: none; }
+  .credits-row { font-size: .75rem; gap: .2rem 1rem; }
   .hero__title, .hero__subs, .hero__ctas { position: relative; z-index: 2; }
   .hero__line { position: static; display: block; text-align: left; }
+  /* the first line sits above the sky word, so the quote reads in order */
+  .hero__title { position: static; }
+  .hero__line--a { position: absolute; left: var(--gutter); top: 78px; color: var(--ink, #1d142c); }
   .hero__line--b { padding-left: 1.2em; }
-  .hero__word { top: 16%; font-size: 26vw; }
+  .hero__word { top: 19%; font-size: 26vw; }
   .hero__subs { position: relative; left: auto; bottom: auto; width: auto; height: auto; font-size: 1.15rem; }
   .hero__ctas { position: relative; right: auto; bottom: auto; justify-content: flex-start; }
   .hero .btn--solid { background: var(--bone); color: var(--ink); }

@@ -34,7 +34,7 @@ export class Carousel {
     if (!slides.length) return;
     const pad = parseFloat(getComputedStyle(this.track).paddingLeft) || 0;
     const left = this.track.scrollLeft + pad;
-    const atEnd = this.track.scrollLeft + this.track.clientWidth >= this.track.scrollWidth - 4;
+    const atEnd = this.track.scrollLeft > 0 && this.track.scrollLeft + this.track.clientWidth >= this.track.scrollWidth - 4;
     let best = 0;
     let bestDist = Infinity;
     slides.forEach((s, i) => {

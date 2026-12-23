@@ -4,18 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hicham Hebaz | Marketing strategist & social media designer</title>
-  <meta name="description" content="Marketing strategist and social media designer in Rabat. Campaigns, posts and ads in Darija, French and English that people stop for.">
+  <meta name="description" content="Marketing strategist and designer in Rabat. Campaigns, AI films and ad tools in Darija, French and English.">
   <meta name="theme-color" content="#fdc82f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Hicham Hebaz",
+      "jobTitle": "Marketing strategist and social media designer",
+      "address": { "@type": "PostalAddress", "addressLocality": "Rabat", "addressCountry": "Morocco" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Université Mohammed V" },
+      "sameAs": ["https://www.linkedin.com/in/hicham-hebaz/"],
+      "knowsLanguage": ["ar", "fr", "en"]
+    }
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hicham Hebaz | Marketing strategist & social media designer">
-  <meta property="og:description" content="Campaigns, posts and ads in Darija, French and English that people stop for. Based in Rabat.">
+  <meta property="og:description" content="Marketing strategist and designer in Rabat. Campaigns, AI films and ad tools in Darija, French and English.">
   <meta property="og:image" content="assets/img/tafilalt-ksar.webp">
   <meta property="og:image:alt" content="Tafilalt campaign: a ksar in the desert">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hicham Hebaz | Marketing strategist & social media designer">
-  <meta name="twitter:description" content="Campaigns, posts and ads in Darija, French and English that people stop for. Based in Rabat.">
+  <meta name="twitter:description" content="Marketing strategist and designer in Rabat. Campaigns, AI films and ad tools in Darija, French and English.">
   <meta name="twitter:image" content="assets/img/tafilalt-ksar.webp">
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
@@ -28,32 +40,34 @@
   <link rel="modulepreload" href="js/ambient.js">
   <link rel="modulepreload" href="js/ambient-art.js">
   <link rel="modulepreload" href="js/film-props.js">
-  <link rel="modulepreload" href="js/dailies.js">
-  <link rel="modulepreload" href="js/dailies-gate.js">
-  <link rel="modulepreload" href="js/dailies-motion.js">
-  <link rel="modulepreload" href="js/dailies-sheet.js">
   <link rel="modulepreload" href="js/carousel.js">
   <link rel="modulepreload" href="js/ui.js">
+  <link rel="modulepreload" href="js/confirm.js">
   <link rel="modulepreload" href="js/motion.js">
-  <link rel="modulepreload" href="js/hud.js">
-  <link rel="modulepreload" href="js/timing.js">
+  <link rel="modulepreload" href="js/films.js">
+  <link rel="modulepreload" href="js/films-data.js">
+  <link rel="modulepreload" href="js/harness.js">
+  <link rel="modulepreload" href="js/harness-data.js">
+  <link rel="modulepreload" href="js/tabaqat.js">
+  <link rel="modulepreload" href="js/tabaqat-data.js">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/scenery.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/chapters.css">
   <link rel="stylesheet" href="css/conversion.css">
-  <link rel="stylesheet" href="css/dailies.css">
-  <link rel="stylesheet" href="css/dailies-sheet.css">
   <link rel="stylesheet" href="css/work.css">
   <link rel="stylesheet" href="css/seams.css">
   <link rel="stylesheet" href="css/notes.css">
   <link rel="stylesheet" href="css/ambient.css">
+  <link rel="stylesheet" href="css/films.css">
+  <link rel="stylesheet" href="css/harness.css">
+  <link rel="stylesheet" href="css/tabaqat.css">
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" } }
   </script>
 </head>
-<body class="is-loading">
+<body>
   <svg class="sr-only" aria-hidden="true">
     <defs>
       <!-- wash grades: luminance mapped onto each scene's tritone (ink -> wash -> cream) -->
@@ -72,35 +86,18 @@
   </svg>
   <div class="grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
-  <!-- corner chrome: chapter counter, like the carousel's slide count -->
-  <div class="hud" id="hud" aria-hidden="true">
-    <span class="hud__win"><span class="hud__no">01</span></span><span class="hud__total">/ 09</span>
-    <span class="hud__dot"></span>
-    <span class="hud__win hud__win--name"><span class="hud__name">The hook</span></span>
-  </div>
-
-  <!-- cold open -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro__bar intro__bar--top"></div>
-    <div class="intro__bar intro__bar--bottom"></div>
-    <p class="intro__line" data-line="1">Every brand has a story.</p>
-    <p class="intro__line" data-line="2">Most of them never get told.</p>
-    <button class="intro__skip" id="intro-skip" type="button">Skip</button>
-  </div>
-
-  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-label"></span></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="nav">
     <a class="nav__logo" href="#top"><span class="tifi" aria-hidden="true">ⵣ</span><span data-profile="name">Hicham Hebaz</span></a>
     <nav aria-label="Main navigation">
       <ul class="nav__links" id="nav-links">
-        <li><a href="#proof">The work</a></li>
-        <li><a href="#method">Method</a></li>
-        <li><a href="#dailies">Dailies</a></li>
+        <li><a href="#proof">Work</a></li>
+        <li><a href="#films">Films</a></li>
+        <li><a href="#ads-harness">Ads harness</a></li>
+        <li><a href="#tabaqat">Tabaqat</a></li>
         <li><a href="#offer">Services</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="#writing">Writing</a></li>
         <li class="nav__cta-mobile"><a href="#cta">Start a project</a></li>
       </ul>
     </nav>
@@ -112,14 +109,13 @@
   </header>
 
   <main id="main">
-    <!-- CH 01: THE HOOK -->
-    <section class="hero" id="top" data-grade="amber" data-chapter="01|The hook" aria-labelledby="hero-title">
+    <!-- hero -->
+    <section class="hero" id="top" data-grade="amber" data-chapter="Intro" aria-labelledby="hero-title">
       <div class="hero__stage">
         <div class="hero__canvas" id="hero-canvas">
           <img class="hero__fallback" src="assets/img/mascot-cutout.webp" width="744" height="1296" alt="">
         </div>
         <div class="letterbox letterbox--top" aria-hidden="true"></div>
-        <p class="slate hero__slate"><span>Ch. 01</span> The hook</p>
 
         <!-- the quote is set around the figure: left line, giant word in the sky behind him, right line -->
         <h1 class="hero__title" id="hero-title">
@@ -131,183 +127,239 @@
         <div class="hero__subs">
           <p class="hero__sub" data-sub="0">I'm <strong data-profile="name">Hicham Hebaz</strong>, a marketing strategist and designer from Rabat.</p>
           <p class="hero__sub" data-sub="1">I turn what you sell into campaigns people stop for,</p>
-          <p class="hero__sub" data-sub="2">in the language your customers speak: <em>Darija, French or English.</em></p>
+          <p class="hero__sub" data-sub="2">in the language your customers speak: <em>Darija, French or English.</em> I also make AI films and the tools behind them.</p>
         </div>
         <div class="hero__ctas">
           <a class="btn btn--solid" href="#cta" data-nod>Start your campaign <svg><use href="#i-arrow"/></svg></a>
-          <a class="btn btn--ghost" href="#proof" data-cursor="Watch"><svg><use href="#i-play"/></svg>Watch the reel</a>
+          <a class="btn btn--ghost" href="#proof">See the work</a>
         </div>
 
         <div class="letterbox letterbox--bottom">
           <ul class="credits-row">
             <li><b>7</b> brands &amp; campaigns</li>
-            <li><b>MADICE</b> master's in strategic marketing</li>
+            <li><b>11</b> AI films</li>
             <li><b>3</b> languages</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- CREDITS (social proof) -->
-    <section class="reel-credits" aria-label="Brands in the reel">
-      <p class="reel-credits__label">In the reel</p>
-      <div class="reel-credits__track" id="credits"></div>
+    <!-- brands (social proof) -->
+    <section class="reel-credits" aria-label="Worked on">
+      <p class="reel-credits__label">Worked on</p>
+      <div class="reel-credits__track" id="credits"><!-- bake:credits -->
+        <span>Tafilalt<small>Tourism campaign</small></span>
+        <span>Okla Bio<small>Restaurant social media</small></span>
+        <span>Wa3i Media<small>Media literacy series</small></span>
+        <span>MRNK<small>Performance ad</small></span>
+        <span>Gold Standard<small>Product visual</small></span>
+        <span>UK GAAP Hiring<small>Recruitment ad</small></span>
+        <span>Dactylo<small>Agency banner</small></span>
+      <!-- /bake --></div>
     </section>
 
     <div class="seam" data-seam="rise" aria-hidden="true"></div>
 
-    <!-- CH 02: THE NOISE -->
-    <section class="noise" id="noise" data-grade="jungle" data-chapter="02|The noise" aria-labelledby="noise-title">
-      <div class="noise__pin">
-        <div class="noise__sun" aria-hidden="true"></div>
-        <div class="noise__feed" id="noise-feed" aria-hidden="true"></div>
-        <div class="noise__copy">
-          <p class="slate"><span>Ch. 02</span> The noise</p>
-          <h2 class="sr-only" id="noise-title">The problem with most brand content</h2>
-          <p class="narration" data-n="0">Your customers scroll past a wall of posts every day.</p>
-          <p class="narration" data-n="1">Most of it looks the same. Says the same thing.</p>
-          <p class="narration" data-n="2">So they keep scrolling.</p>
-          <p class="narration narration--turn" data-n="3">Until something sounds like <em>them.</em></p>
-        </div>
-      </div>
-    </section>
-
-    <div class="seam" data-seam="storm" aria-hidden="true"></div>
-
-    <!-- CH 03: THE PROOF -->
-    <section class="proof" id="proof" data-grade="road" data-chapter="03|The proof" aria-labelledby="proof-title">
-      <div class="proof__pin">
+    <!-- work -->
+    <section class="proof" id="proof" data-grade="road" data-chapter="Work" aria-labelledby="proof-title">
+      <div class="proof__body">
         <div class="amb amb--road" data-amb="roadSun" aria-hidden="true"></div>
         <header class="chapter-head">
-          <p class="slate"><span>Ch. 03</span> The proof</p>
-          <h2 class="h-display" id="proof-title" data-accent="One" data-split>Seven brands. One way of telling it.</h2>
-          <!-- film-leader counter: the dial sweeps with the reel, the frame number rolls per project -->
-          <div class="proof__meter" aria-hidden="true">
-            <div class="proof__progress"><i id="work-progress"></i></div>
-            <span class="leader">
-              <svg viewBox="-20 -20 40 40"><circle class="leader__ring" r="17"/><path class="leader__cross" d="M-17 0H17M0 -17V17"/><circle class="leader__sweep" r="8.5" pathLength="1"/></svg>
-              <span class="leader__win"><b id="work-count">01</b></span><small id="work-total">/ 07</small>
-            </span>
-          </div>
+          <p class="slate"><span>Work</span></p>
+          <h2 class="h-display" id="proof-title" data-accent="One">Seven brands. One way of telling it.</h2>
         </header>
-        <ul class="reel" id="work-track"></ul>
+        <div class="reel" id="work-track" tabindex="0" role="region" aria-label="Projects, scroll sideways for more"><!-- bake:work -->
+          <div class="frame"><div class="frame__meta"><div><h3>Tafilalt</h3><p>Tourism campaign · 9 visuals</p></div><span>2025</span></div></div>
+          <div class="frame"><div class="frame__meta"><div><h3>Okla Bio</h3><p>Restaurant social media · 6 visuals</p></div><span>2024</span></div></div>
+          <div class="frame"><div class="frame__meta"><div><h3>Wa3i Media</h3><p>Media literacy series · 3 visuals</p></div><span>2025</span></div></div>
+          <div class="frame"><div class="frame__meta"><div><h3>MRNK</h3><p>Performance ad · 1 visual</p></div><span>2024</span></div></div>
+          <div class="frame"><div class="frame__meta"><div><h3>Gold Standard</h3><p>Product visual · 1 visual</p></div><span>2024</span></div></div>
+          <div class="frame"><div class="frame__meta"><div><h3>UK GAAP Hiring</h3><p>Recruitment ad · 1 visual</p></div><span>2024</span></div></div>
+          <div class="frame"><div class="frame__meta"><div><h3>Dactylo</h3><p>Agency banner · 1 visual</p></div><span>2025</span></div></div>
+          <div class="frame frame--end"><p>Yours could be next.</p><a class="btn btn--solid" href="#cta">Start a project</a></div>
+        <!-- /bake --></div>
       </div>
     </section>
 
-    <div class="seam" data-seam="reel" aria-hidden="true"></div>
-
-    <article class="case" data-chapter="03|The proof" data-grade="magenta" aria-labelledby="case-taf">
+    <article class="case" data-chapter="Work" data-grade="magenta" aria-labelledby="case-taf">
       <div class="amb amb--dusk" data-amb="duskSun" aria-hidden="true"></div>
       <div class="case__media">
-        <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Tafilalt posts">
-          <div class="carousel__track" id="taf-track" tabindex="0"></div>
-          <div class="carousel__ui">
-            <button class="carousel__btn" data-prev aria-label="Previous post"><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
-            <div class="carousel__bar"><i data-bar></i></div>
-            <button class="carousel__btn" data-next aria-label="Next post"><svg><use href="#i-arrow"/></svg></button>
-          </div>
-        </div>
+        <button class="case__grid" type="button" data-open="tafilalt" aria-label="Open the nine Tafilalt posts">
+          <img src="assets/img/tafilalt-grid.webp" width="1400" height="1789" alt="The nine Tafilalt posts laid out as they appear on the profile, forming one picture" loading="lazy" decoding="async">
+        </button>
       </div>
       <div class="case__story" data-case="tafilalt">
-        <p class="slate"><span>Scene 1</span> Tourism · Tafilalt</p>
-        <h3 class="h-display" id="case-taf" data-accent="nine" data-split>A region, told in nine frames.</h3>
+        <p class="slate"><span>Tourism · Tafilalt</span></p>
+        <h3 class="h-display" id="case-taf" data-accent="nine">A region, told in nine frames.</h3>
+        <!-- bake:case-tafilalt -->
+          <dl class="story-beats"><div><dt>The challenge</dt><dd>Make young Moroccans see a region they scroll past as a place worth the trip.</dd></div><div><dt>The idea</dt><dd>Nine posts that work twice: one by one as a story, together as a single picture on the profile.</dd></div><div><dt>My part</dt><dd>Concept, Darija copy, Art direction, Grid design</dd></div></dl>
+        <!-- /bake -->
       </div>
     </article>
 
-    <div class="seam" data-seam="supper" aria-hidden="true"></div>
-
-    <article class="case case--flip" data-chapter="03|The proof" data-grade="jungle" aria-labelledby="case-okla">
+    <article class="case case--flip" data-chapter="Work" data-grade="jungle" aria-labelledby="case-okla">
       <div class="amb amb--steam" data-amb="greenSun" aria-hidden="true"></div>
       <div class="case__media"><div class="deck" id="okla-deck" aria-label="Okla Bio posts. Drag the top card or use arrow keys."></div></div>
       <div class="case__story" data-case="okla">
-        <p class="slate"><span>Scene 2</span> Food · Okla Bio</p>
-        <h3 class="h-display" id="case-okla" data-accent="established" data-split>A new restaurant that looked established on day one.</h3>
+        <p class="slate"><span>Food · Okla Bio</span></p>
+        <h3 class="h-display" id="case-okla" data-accent="established">A new restaurant that looked established on day one.</h3>
+        <!-- bake:case-okla -->
+          <dl class="story-beats"><div><dt>The challenge</dt><dd>A new restaurant with no audience, opening into a crowded food scene.</dd></div><div><dt>The idea</dt><dd>Look established from day one: one green-and-cream system, menu heroes, and an offer people screenshot.</dd></div><div><dt>My part</dt><dd>Content plan, Post design, Offer copy</dd></div></dl>
+        <!-- /bake -->
       </div>
     </article>
 
-    <article class="case" data-chapter="03|The proof" data-grade="alarm" aria-labelledby="case-wa3i">
+    <article class="case" data-chapter="Work" data-grade="alarm" aria-labelledby="case-wa3i">
       <div class="amb amb--questions" data-amb="alarmSky" aria-hidden="true"></div>
       <div class="case__media"><div class="fan" id="wa3i-fan"></div></div>
       <div class="case__story" data-case="wa3i">
-        <p class="slate"><span>Scene 3</span> Awareness · Wa3i Media</p>
-        <h3 class="h-display" id="case-wa3i" data-accent="arguing." data-split>Questions that do the arguing.</h3>
+        <p class="slate"><span>Awareness · Wa3i Media</span></p>
+        <h3 class="h-display" id="case-wa3i" data-accent="arguing.">Questions that do the arguing.</h3>
+        <!-- bake:case-wa3i -->
+          <dl class="story-beats"><div><dt>The challenge</dt><dd>Talk about media manipulation without lecturing anyone.</dd></div><div><dt>The idea</dt><dd>Ask the questions in Darija and let the collage make the argument.</dd></div><div><dt>My part</dt><dd>Script, Collage design, Arabic typography</dd></div></dl>
+        <!-- /bake -->
       </div>
     </article>
 
-    <!-- hard cut out of alarm red: a caravan in magenta dust -->
-    <div class="caravan-band" data-grade="magenta" data-el="caravan" aria-hidden="true"></div>
+    <div class="seam" data-seam="lights" aria-hidden="true"></div>
 
-    <!-- CH 04: THE METHOD -->
-    <section class="method" id="method" data-grade="magenta" data-chapter="04|The method" aria-labelledby="method-title">
+    <!-- ai films (js/films.js) -->
+    <section class="films" id="films" data-grade="indigo" data-chapter="Films" aria-labelledby="films-title">
+      <header class="chapter-head">
+        <p class="slate"><span>AI films</span></p>
+        <h2 class="h-display" id="films-title" data-accent="finished">From a one-line brief to a finished film.</h2>
+        <p class="lede">Short brand films made with AI and directed shot by shot. Here is one taken apart, then ten more.</p>
+      </header>
+      <div class="films__body" id="films-body">
+        <!-- bake:films -->
+          <div class="lead__head"><h3 class="lead__title">The collar</h3><p class="lead__meta">Concept film · 8 seconds · 4 shots</p><p class="films__label">The brief</p><p class="lead__text">Nour rushes out. Itto straightens her collar with one hand and one word, and the rush turns to tenderness.</p><p class="films__label">The shots</p><ol><li>The rush</li><li>The pause</li><li>The collar</li><li>The answer</li></ol></div>
+          <div class="more"><h3 class="more__title">Ten more, same method.</h3><ul><li><strong>Nowhere else</strong>: He steals silver for his mum. She gives it back and simply buys it, from the one shop in Tafraout that has it.</li><li><strong>One pass</strong>: One ball crosses Derb Sultan and nobody lets it drop.</li><li><strong>From the earth</strong>: Handmade silver, lifted out of red earth.</li><li><strong>Not one hair</strong>: A man finds a hair in his coffee and accuses his friend, who lifts his cap.</li><li><strong>The drawer of offcuts</strong>: A leather case made from the strip left over from a larger piece.</li><li><strong>Passed down</strong>: Handmade Amazigh silver, from dawn to dusk below a clay kasbah.</li><li><strong>Pump, then jar</strong>: Curls that keep the wet look all day.</li><li><strong>Between flashes</strong>: Earrings, necklace and cuff each catch the light once.</li><li><strong>Catch</strong>: Two friends rush off with three leather bags.</li><li><strong>The big tent</strong>: A walk through the craft fair on 3 March Square.</li></ul></div>
+        <!-- /bake -->
+      </div>
+    </section>
+
+    <!-- ads harness (js/harness.js) -->
+    <section class="harness" id="ads-harness" data-grade="harness" data-chapter="Ads harness" aria-labelledby="harness-title">
+      <header class="chapter-head">
+        <p class="slate"><span>Ads harness</span></p>
+        <h2 class="h-display" id="harness-title" data-accent="last">See which ads last before you make yours.</h2>
+        <p class="lede">A web app I built. Name a product and it shows which ads stayed up longest, why they work, and what to film next.</p>
+      </header>
+      <div class="harness__body" id="harness-body">
+        <!-- bake:harness -->
+          <div class="hn-beat hn-beat--problem"><h3 class="hn-label">The problem</h3><div class="hn-problem"><div><h4>On your own</h4><p>No team and no budget to waste. Every test starts from a blank page and a guess.</p></div><div><h4>At an agency</h4><p>The client asks why this ad. The answer is a folder of screenshots.</p></div><p class="hn-problem__both">The public ad library shows what is running. It does not show what has lasted, so you check start dates by hand.</p></div></div>
+          <div class="hn-beat hn-beat--idea"><h3 class="hn-label">The idea</h3><div><p class="hn-statement">Few people pay for months to run an ad that loses money.</p><p class="hn-idea__body">So I draw a line at <strong>60 days</strong> and study only what crosses it.</p></div></div>
+          <div class="hn-beat hn-beat--result"><h3 class="hn-label">The result</h3><div><h3>60 ads for one product. 7 crossed the line.</h3><p>What I read in it: people talking to camera and cash-on-delivery offers last. Catalogues do not.</p><p>One small sample, read on 6 December 2026. A long run is a hint, not proof: there is no spend, reach or sales data in it.</p></div></div>
+        <!-- /bake -->
+      </div>
+    </section>
+
+    <!-- tabaqat (js/tabaqat.js) -->
+    <section class="tabaqat" id="tabaqat" data-grade="paper" data-chapter="Tabaqat" aria-labelledby="tabaqat-title">
+      <header class="chapter-head">
+        <p class="slate"><span>Tabaqat</span></p>
+        <h2 class="h-display" id="tabaqat-title" data-accent="layers.">One news story, read in layers.</h2>
+        <p class="lede">An Arabic video format I built. Each episode takes one headline and digs down: the news, the history, the money, the mind.</p>
+      </header>
+      <div class="tabaqat__body" id="tabaqat-body">
+        <!-- bake:tabaqat -->
+          <div><h3 class="tq-title">The first profit is the bait</h3><p>The trick · History · Money · What to ask</p></div>
+          <div><h3 class="tq-title">Why don&#39;t they stop?</h3><p>News · Science · Money · History</p></div>
+          <div><h3 class="tq-title">One post shook the market</h3><p>News · Science · The record · The deadline · What to do</p></div>
+          <div><h3 class="tq-title">Who watches whom?</h3><p>Moscow · London · Tehran · Israel · The question</p></div>
+          <div><h3 class="tq-title">Franco leaves his tomb</h3><p>News · History · Another door · Mind</p></div>
+        <!-- /bake -->
+      </div>
+    </section>
+
+    <!-- method -->
+    <section class="method" id="method" data-grade="magenta" data-chapter="Method" aria-labelledby="method-title">
       <div class="amb amb--wind" data-amb="wind" aria-hidden="true"></div>
       <header class="chapter-head">
-        <p class="slate"><span>Ch. 04</span> The method</p>
-        <h2 class="h-display" id="method-title" data-accent="last" data-split>From brief to the last post.</h2>
+        <p class="slate"><span>Method</span></p>
+        <h2 class="h-display" id="method-title" data-accent="last">From brief to the last post.</h2>
       </header>
       <div class="road">
         <div class="road__trail" data-amb="trail" aria-hidden="true"></div>
         <div class="road__convoy" id="convoy" data-el="convoy"></div>
-        <ol class="steps" id="process-steps"></ol>
+        <ol class="steps" id="process-steps"><!-- bake:method -->
+          <li class="step"><span class="step__n">01</span><h3>Brief &#38; research</h3><p>Who buys, why, from whom else. I read the market before I open Photoshop.</p></li>
+          <li class="step"><span class="step__n">02</span><h3>Strategy</h3><p>Positioning, the message, and the channels that carry it.</p></li>
+          <li class="step"><span class="step__n">03</span><h3>Concept &#38; copy</h3><p>One idea and the words for it, in the language your audience actually speaks.</p></li>
+          <li class="step"><span class="step__n">04</span><h3>Design</h3><p>Posts, grids, carousels and ads, built as a system so the next one is faster.</p></li>
+          <li class="step"><span class="step__n">05</span><h3>Measure</h3><p>Reach, saves, clicks. Keep what works, change what doesn&#39;t.</p></li>
+        <!-- /bake --></ol>
       </div>
-    </section>
-
-    <div class="seam" data-seam="lights" aria-hidden="true"></div>
-
-    <!-- CH 05: THE DAILIES (a screening room: film strip through a projector gate, a board of prints, a contact sheet; js/dailies*.js) -->
-    <section class="dly" id="dailies" data-grade="indigo" data-chapter="05|The dailies" aria-labelledby="dailies-title">
-      <header class="chapter-head dly__head">
-        <p class="slate"><span>Ch. 05</span> The dailies</p>
-        <h2 class="h-display" id="dailies-title" data-accent="shipped." data-split>What the two pipelines shipped.</h2>
-        <p class="lede">In film, the dailies are the takes screened at the end of each day. These are mine: three explainers in Darija and five carousels, made with the two pipelines I built, shown as they came out.</p>
-        <dl class="tally" id="dly-tally"></dl>
-      </header>
-
-      <!-- Reel A: the gate -->
-      <div class="gate-scene" id="dly-gate" aria-label="Three explainer videos, screened one after another"></div>
-
-      <!-- interlude: one page, one pick -->
-      <div class="board" id="dly-board"></div>
-
-      <!-- Reel B: the contact sheet -->
-      <div class="sheet-scene" id="dly-sheet"></div>
-
-      <div class="dly__close" id="dly-close"></div>
     </section>
 
     <div class="seam" data-seam="daybreak" aria-hidden="true"></div>
 
-    <!-- CH 06: THE OFFER -->
-    <section class="offer-ch" id="offer" data-grade="amber" data-chapter="06|The offer" aria-labelledby="offer-title">
+    <!-- services -->
+    <section class="offer-ch" id="offer" data-grade="amber" data-chapter="Services" aria-labelledby="offer-title">
       <div class="amb amb--noon" data-amb="noon" aria-hidden="true"></div>
       <header class="chapter-head">
-        <p class="slate"><span>Ch. 06</span> The offer</p>
-        <h2 class="h-display" id="offer-title" data-accent="Five" data-split>Five ways to work together.</h2>
+        <p class="slate"><span>Services</span></p>
+        <h2 class="h-display" id="offer-title" data-accent="Five">Five ways to work together.</h2>
         <p class="lede">Pick one, or let me take the whole thing from research to the last post.</p>
       </header>
-      <ol class="services" id="services-grid"></ol>
+      <ol class="services" id="services-grid"><!-- bake:services -->
+        <li class="service"><span class="service__num" aria-hidden="true">01</span><h3>Social media content</h3><p>Monthly posts and carousels for Instagram, Facebook and TikTok, planned around your offers.</p><details class="service__more" open><summary>What you get</summary><ul><li>Content calendar</li><li>Designed posts &#38; carousels</li><li>Captions in Darija, French or English</li></ul><p class="service__fit">Good for: Restaurants, shops, local brands</p></details><a class="service__cta" href="#cta">Ask about this</a></li>
+        <li class="service"><span class="service__num" aria-hidden="true">02</span><h3>Campaign creative</h3><p>One idea, worked into a series: a launch, a season, a region, a cause.</p><details class="service__more" open><summary>What you get</summary><ul><li>Concept &#38; key visual</li><li>Instagram grid or carousel series</li><li>Ad variations</li></ul><p class="service__fit">Good for: Tourism, events, NGOs</p></details><a class="service__cta" href="#cta">Ask about this</a></li>
+        <li class="service"><span class="service__num" aria-hidden="true">03</span><h3>Marketing strategy</h3><p>Market research, positioning and a plan that says which channel does what.</p><details class="service__more" open><summary>What you get</summary><ul><li>Market &#38; competitor study</li><li>Positioning &#38; personas</li><li>Channel plan with KPIs</li></ul><p class="service__fit">Good for: New brands, relaunches</p></details><a class="service__cta" href="#cta">Ask about this</a></li>
+        <li class="service"><span class="service__num" aria-hidden="true">04</span><h3>Ads that convert</h3><p>Paid social creative with one offer, one message and one clear action.</p><details class="service__more" open><summary>What you get</summary><ul><li>Offer &#38; hook copy</li><li>Static ads and short AI films</li><li>A/B variants</li></ul><p class="service__fit">Good for: E-commerce, services, recruitment</p></details><a class="service__cta" href="#cta">Ask about this</a></li>
+        <li class="service"><span class="service__num" aria-hidden="true">05</span><h3>Content pipelines</h3><p>I sit with your team while they make a format, then build the pipeline that makes it: script, board, approval, export.</p><details class="service__more" open><summary>What you get</summary><ul><li>Workflow map with timings</li><li>Pipeline set to your brand rules</li><li>Handover to your team</li></ul><p class="service__fit">Good for: Agencies, media teams, in-house studios</p></details><a class="service__cta" href="#cta">Ask about this</a></li>
+      <!-- /bake --></ol>
     </section>
 
-    <!-- CH 07: BEFORE YOU ASK -->
-    <section class="faq" id="faq" data-grade="amber" data-chapter="07|Before you ask" aria-labelledby="faq-title">
+    <!-- faq -->
+    <section class="faq" id="faq" data-grade="amber" data-chapter="FAQ" aria-labelledby="faq-title">
       <div class="amb amb--rest" data-amb="rest" aria-hidden="true"></div>
       <header class="chapter-head">
-        <p class="slate"><span>Ch. 07</span> Before you ask</p>
-        <h2 class="h-display" id="faq-title" data-accent="ask." data-split>Questions people ask.</h2>
+        <p class="slate"><span>FAQ</span></p>
+        <h2 class="h-display" id="faq-title" data-accent="ask.">Questions people ask.</h2>
       </header>
-      <div class="faq__list" id="faq-list"></div>
+      <div class="faq__list" id="faq-list"><!-- bake:faq -->
+        <details class="faq__item"><summary>What does a project cost?<i aria-hidden="true"></i></summary><div class="faq__answer"><p>It depends on how many posts, which channels and how much strategy. Every quote is written and fixed before work starts. Send the brief and I&#39;ll reply with questions first, then the quote.</p></div></details>
+        <details class="faq__item"><summary>How does a project start?<i aria-hidden="true"></i></summary><div class="faq__answer"><p>Send the form below with what you sell and what you need. I reply with questions, then a plan and a quote.</p></div></details>
+        <details class="faq__item"><summary>Do you write the captions too?<i aria-hidden="true"></i></summary><div class="faq__answer"><p>Yes. Copy and design come together, in Darija, French or English. Most of my campaigns are written in Darija.</p></div></details>
+        <details class="faq__item"><summary>Do you only design, or plan as well?<i aria-hidden="true"></i></summary><div class="faq__answer"><p>Both. I have a master&#39;s in strategic marketing, so I can take a project from research to the last post.</p></div></details>
+        <details class="faq__item"><summary>Can you set up a pipeline for my team?<i aria-hidden="true"></i></summary><div class="faq__answer"><p>Yes. I watch how your team makes one format, then build the pipeline around your brand rules and approval steps. Tabaqat and the AI films above each run on one.</p></div></details>
+        <details class="faq__item"><summary>Are the films made with AI?<i aria-hidden="true"></i></summary><div class="faq__answer"><p>Yes. I write the brief, the idea and the shot list, choose the references and approve every frame. AI renders the shots. A person decides what stays.</p></div></details>
+        <details class="faq__item"><summary>Can you work remotely?<i aria-hidden="true"></i></summary><div class="faq__answer"><p>Yes. I&#39;m based in Rabat and work with clients anywhere in Morocco and abroad.</p></div></details>
+      <!-- /bake --></div>
     </section>
 
     <div class="seam" data-seam="dawn" aria-hidden="true"></div>
 
-    <!-- CH 08: YOUR STORY NEXT -->
-    <section class="cta" id="cta" data-grade="eclipse" data-chapter="08|Your story next" aria-labelledby="cta-title">
+    <!-- writing -->
+    <section class="notes" id="writing" data-grade="indigo" data-chapter="Writing" aria-labelledby="notes-title">
+      <div class="amb amb--tent" data-amb="tentNight" aria-hidden="true"></div>
+      <header class="chapter-head notes__head">
+        <p class="slate"><span>Writing</span></p>
+        <h2 class="h-display" id="notes-title" data-accent="write">What I write when I'm not designing.</h2>
+        <p class="lede">On LinkedIn I write about marketing in Morocco: the language people buy in, how a story carries a campaign, and the media we all scroll through.</p>
+      </header>
+      <ul class="tapes" id="tapes"><!-- bake:writing -->
+        <li class="tape"><p class="tape__topic">No. 01 · Language</p><h3>Why Darija sells</h3><p class="tape__hook">People buy in the language they think in. A caption in Darija is a conversation, not an announcement.</p></li>
+        <li class="tape"><p class="tape__topic">No. 02 · Storytelling</p><h3>One story, nine frames</h3><p class="tape__hook">How a single idea can carry a whole grid, and why the profile view is a campaign of its own.</p></li>
+        <li class="tape"><p class="tape__topic">No. 03 · Strategy</p><h3>Research before Photoshop</h3><p class="tape__hook">The brief is never the problem. The market is. Notes on reading it before designing anything.</p></li>
+        <li class="tape"><p class="tape__topic">No. 04 · Media</p><h3>Who decides what we read?</h3><p class="tape__hook">Media literacy, attention, and the questions brands should be asking about their own content.</p></li>
+      <!-- /bake --></ul>
+      <div class="notes__foot">
+        <a class="btn btn--solid" data-link="linkedin" href="https://www.linkedin.com/in/hicham-hebaz/" target="_blank" rel="noopener" data-nod>Follow on LinkedIn <svg><use href="#i-arrow"/></svg></a>
+        <span class="notes__meta">New notes most weeks · Darija, French, English</span>
+      </div>
+    </section>
+
+    <!-- contact -->
+    <section class="cta" id="cta" data-grade="eclipse" data-chapter="Contact" aria-labelledby="cta-title">
       <div class="cta__sky" aria-hidden="true"><span class="cta__sun"><i class="cta__disc"></i></span><span class="dust d1"></span><span class="dust d2"></span></div>
       <div class="amb amb--flock" data-amb="finale" aria-hidden="true"></div>
       <div class="cta__ridges" data-el="ridges" aria-hidden="true"></div>
       <div class="cta__inner">
         <header class="cta__head">
-          <p class="slate"><span>Ch. 08</span> Your story next</p>
-          <h2 class="h-display" id="cta-title" data-accent="next." data-split>Your brand's story is next.</h2>
+          <p class="slate"><span>Contact</span></p>
+          <h2 class="h-display" id="cta-title" data-accent="next.">Your brand's story is next.</h2>
           <p class="lede">Two ways in. Pick the one that fits where you are.</p>
         </header>
 
@@ -316,7 +368,7 @@
             <p class="path__kicker">Not ready for a project?</p>
             <h3>Get 3 fixes for your feed. Free.</h3>
             <p>Send your Instagram handle. I'll reply by email with three concrete changes to your posts.</p>
-            <form class="audit" id="audit-form" novalidate>
+            <form method="post" class="audit" id="audit-form" novalidate>
               <label class="sr-only" for="audit-handle">Your Instagram handle</label>
               <span class="audit__at" aria-hidden="true">@</span>
               <input id="audit-handle" name="handle" placeholder="yourbrand" autocomplete="off" maxlength="40" required>
@@ -325,7 +377,7 @@
             <p class="path__micro" id="audit-msg">One reply. No newsletter.</p>
           </div>
 
-          <form class="path path--brief form" id="contact-form" novalidate>
+          <form method="post" class="path path--brief form" id="contact-form" novalidate>
             <p class="path__kicker">Ready to start?</p>
             <h3>Send the brief.</h3>
             <div class="form__row">
@@ -339,45 +391,30 @@
               <label><input type="radio" name="type" value="Marketing strategy"><span>Strategy</span></label>
               <label><input type="radio" name="type" value="Ads"><span>Ads</span></label>
               <label><input type="radio" name="type" value="Content pipeline"><span>Pipeline</span></label>
+              <label><input type="radio" name="type" value="AI film"><span>AI film</span></label>
             </fieldset>
             <label>About the project<textarea name="message" rows="3" required maxlength="2000" placeholder="What you sell, who to, and when you need it."></textarea></label>
             <p class="form__error" id="form-error" role="alert"></p>
             <button class="btn btn--solid" type="submit" data-nod>Send the brief <svg><use href="#i-arrow"/></svg></button>
           </form>
+          <p class="cta__direct">Or write directly: <a href="mailto:hichamhebaz.dev@gmail.com" data-profile="email">hichamhebaz.dev@gmail.com</a><span id="cta-wa-inline" hidden> · <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></span> <span class="cta__where">Rabat, Morocco · remote OK</span></p>
         </div>
         <p class="cta__chat" id="cta-chat" hidden>
           <a class="btn btn--wa" id="cta-wa" href="#" target="_blank" rel="noopener" data-nod>Message on WhatsApp <svg><use href="#i-arrow"/></svg></a>
           <span>Quickest way to reach me. Replies the same day.</span>
         </p>
-        <p class="cta__direct">Or write directly: <a href="mailto:hello@yourdomain.com" data-profile="email">hello@yourdomain.com</a><span id="cta-wa-inline" hidden> · <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></span> · Rabat, Morocco · remote OK</p>
-      </div>
-    </section>
-
-    <!-- CH 09: AFTER THE CREDITS (the notes, what I write) -->
-    <section class="notes" id="writing" data-grade="indigo" data-chapter="09|After the credits" aria-labelledby="notes-title">
-      <div class="amb amb--tent" data-amb="tentNight" aria-hidden="true"></div>
-      <header class="chapter-head notes__head">
-        <p class="slate"><span>Ch. 09</span> After the credits</p>
-        <h2 class="h-display" id="notes-title" data-accent="write" data-split>What I write when I'm not designing.</h2>
-        <p class="lede">On LinkedIn I write about marketing in Morocco: the language people buy in, how a story carries a campaign, and the media we all scroll through.</p>
-      </header>
-      <ul class="tapes" id="tapes"></ul>
-      <div class="notes__foot">
-        <a class="btn btn--solid" data-link="linkedin" href="https://www.linkedin.com/in/hicham-hebaz/" target="_blank" rel="noopener" data-nod>Follow on LinkedIn <svg><use href="#i-arrow"/></svg></a>
-        <span class="notes__meta">New notes most weeks · Darija, French, English</span>
       </div>
     </section>
   </main>
 
   <footer class="credits">
-    <p class="credits__end">End credits</p>
     <dl class="credits__list">
       <div><dt>Strategy, copy &amp; design</dt><dd data-profile="name">Hicham Hebaz</dd></div>
       <div><dt>Education</dt><dd>MADICE, FSJES Souissi, Université Mohammed V</dd></div>
       <div><dt>Written notes</dt><dd><a data-link="linkedin" href="https://www.linkedin.com/in/hicham-hebaz/" target="_blank" rel="noopener">On LinkedIn</a></dd></div>
       <div><dt>Based in</dt><dd>Rabat, Morocco</dd></div>
     </dl>
-    <p class="credits__thanks"><span class="tifi" lang="ber">ⵜⴰⵏⵎⵎⵉⵔⵜ</span> Tanmmirt. Thank you for watching.</p>
+    <p class="credits__thanks"><span class="tifi" lang="ber">ⵜⴰⵏⵎⵎⵉⵔⵜ</span> Tanmmirt.</p>
     <div class="credits__row">
       <p>© <span id="year"></span> <span data-profile="name">Hicham Hebaz</span></p>
       <ul>
@@ -408,8 +445,6 @@
     </div>
   </dialog>
 
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

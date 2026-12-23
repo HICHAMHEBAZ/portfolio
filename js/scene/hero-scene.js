@@ -138,10 +138,10 @@ export async function initHeroScene(container, { mascotUrl } = {}) {
     foreground.position.x = mobile ? 0 : 0.5;
 
     // the word is fitted from the resting frame, centred on a fixed screen height:
-    // desktop between the two HTML lines, mobile high above his cap
+    // desktop between the two HTML lines, mobile under the first line
     placeCamera(frames.rest, frames.rest, 1, 0, 0, 0);
     camera.updateMatrixWorld();
-    word.fit(camera, WORD_Z, mobile ? 0.86 : 0.5, mobile ? 0.68 : 0.06);
+    word.fit(camera, WORD_Z, mobile ? 0.86 : 0.5, mobile ? 0.52 : 0.06);
 
     figureHeight = mobile ? FIGURE_HEIGHT.mobile : FIGURE_HEIGHT.desktop;
     groundY = DUNE.y + moundHeight(0, 0);

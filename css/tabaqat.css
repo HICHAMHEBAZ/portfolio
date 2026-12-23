@@ -1,0 +1,128 @@
+/* ---------- Tabaqat: one story read downwards, in paper layers ---------- */
+/* newsprint grade: flat, no sky. Yellow is only ever a highlighter behind ink. */
+[data-grade="paper"] {
+  --sky-1: #f1ebdf; --sky-2: #f1ebdf; --sky-3: #f1ebdf;
+  --land-far: #e2d8c5; --land-near: #141414;
+  --haze: #e2d8c5; --haze-2: #e2d8c5;
+  --hot: #c8102e; --sun: #f6e43a; --halo: transparent;
+  --bg: #f1ebdf; --fg: #141414; --fg-dim: rgb(20 20 20 / .74); --accent: var(--hot);
+  --rule: rgb(20 20 20 / .2); --kicker: #f1ebdf; --numeral: #e2d8c5; --dt: none; --blend: multiply;
+  background: var(--bg);
+}
+.tabaqat { padding: var(--section) var(--gutter); }
+.tabaqat__body, .tabaqat .chapter-head { max-width: var(--max); margin-inline: auto; }
+.tabaqat .chapter-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+/* player left; episodes, title and layers share its height on the right */
+.tq {
+  --ph: clamp(540px, 100svh - 290px, 620px);
+  display: grid; grid-template-columns: calc(var(--ph) * 9 / 16) minmax(0, 1fr); grid-template-rows: auto auto 1fr;
+  grid-template-areas: 'player picks' 'player head' 'player strata';
+  column-gap: clamp(2rem, 4vw, 3.5rem); min-height: var(--ph);
+}
+.tq-player { grid-area: player; align-self: start; }
+.tq-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #141414;
+  border-radius: var(--radius); outline: var(--outline) solid var(--fg); box-shadow: 10px 12px 0 var(--land-near);
+}
+
+.tq-status { margin: 0; font-size: .95rem; line-height: 1.4; }
+.tq-status:not(:empty) { margin-top: 1.4rem; }
+
+.tq-picks { grid-area: picks; display: flex; gap: clamp(.5rem, 1.2vw, 1.1rem); min-width: 0; }
+.tq-pick {
+  flex: 0 1 112px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .55rem;
+  padding: 0; border: 0; background: none; text-align: left;
+}
+.tq-pick img {
+  width: 80px; height: 142px; object-fit: cover; border-radius: var(--radius); outline: 1px solid var(--fg);
+  transition: transform .15s, box-shadow .15s;
+}
+.tq-pick span { font-size: .84rem; line-height: 1.3; color: var(--fg-dim); text-wrap: balance; }
+.tq-pick:hover img { transform: translateY(-3px); }
+.tq-pick[aria-pressed="true"] img { transform: translate(-2px, -3px); outline-width: var(--outline); box-shadow: 6px 7px 0 var(--land-near); }
+.tq-pick[aria-pressed="true"] span { color: var(--fg); font-weight: 700; }
+
+.tq-head {
+  grid-area: head; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem;
+  margin: 1.2rem 0 .8rem; padding-top: .9rem; border-top: 3px solid var(--fg);
+}
+.tq-title { font: 800 var(--text-h3)/1.08 var(--font-display); letter-spacing: -.015em; text-wrap: balance; }
+.tq-meta { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: .25rem 0 0; font-size: .95rem; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
+.tq-mark { flex: none; width: 150px; height: auto; }
+
+/* strata: each one lower, further in and a shade darker, with a torn ink edge underneath */
+.tq-strata { grid-area: strata; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tq-strata li {
+  --tear: polygon(0 0, 100% 0, 100% calc(100% - 4px), 86% calc(100% - 1px), 71% calc(100% - 5px), 52% 100%, 37% calc(100% - 3px), 18% calc(100% - 1px), 0 calc(100% - 5px));
+  flex: 1 0 auto; display: flex; margin-left: calc(var(--d) * 14px); padding-bottom: 4px;
+  background: var(--land-near); clip-path: var(--tear);
+}
+.tq-strata li:nth-child(even) { --tear: polygon(0 0, 100% 0, 100% calc(100% - 1px), 79% calc(100% - 5px), 63% calc(100% - 2px), 44% calc(100% - 4px), 28% 100%, 11% calc(100% - 4px), 0 calc(100% - 1px)); }
+.tq-layer {
+  flex: 1; min-width: 0; min-height: 58px; display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); align-items: center; gap: 1rem;
+  padding: .4rem 1.2rem .55rem; border: 0; text-align: left; clip-path: var(--tear);
+  background: color-mix(in srgb, #fdfaf3, #d8caab calc(var(--d) * 23%));
+  transition: background-color .15s;
+}
+.tq-layer:hover { background: #fffdf8; }
+/* the tear clips anything outside, so the focus ring sits inside */
+.tq-layer:focus-visible { outline: 3px solid var(--fg); outline-offset: -7px; }
+.tq-layer__tag { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; }
+.tq-layer__label { padding: 0 .3rem; margin-left: -.3rem; font: 800 1.2rem/1.25 var(--font-display); transition: background-color .15s; }
+.tq-layer__time { font-size: .85rem; line-height: 1.4; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
+.tq-layer__text { font-size: 1.04rem; line-height: 1.45; text-wrap: pretty; }
+.tq-layer[aria-current="true"] { box-shadow: inset 7px 0 0 var(--hot); }
+.tq-layer[aria-current="true"] .tq-layer__label { background: var(--sun); }
+.tq-layer[aria-current="true"] .tq-layer__text { font-weight: 700; }
+
+/* ---------- how it is made ---------- */
+.tq-make {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem;
+  margin-top: 2.6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule);
+}
+.tq-make__line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.4rem; }
+.tq-make p { margin: 0; }
+.tq-make__how { font: italic 800 1.1rem var(--font-display); }
+.tq-make ol { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 0; font-size: .95rem; font-weight: 600; }
+.tq-make li { display: flex; align-items: center; }
+/* a hairline with a tip joins the steps */
+.tq-make li:not(:last-child)::after {
+  content: ''; width: 22px; height: 7px; margin: 0 .6rem; background: var(--fg); opacity: .55;
+  clip-path: polygon(0 3px, 16px 3px, 16px 0, 100% 50%, 16px 100%, 16px 4px, 0 4px);
+}
+.tq-make .tq-make__note { margin-top: .3rem; font-size: .95rem; color: var(--fg-dim); }
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .tq { --ph: 540px; column-gap: 2rem; }
+  .tq-layer { grid-template-columns: 1fr; align-content: center; gap: .2rem; }
+  .tq-layer__tag { flex-direction: row; align-items: baseline; gap: .7rem; }
+  .tq-mark { width: 118px; }
+}
+
+/* one column: episodes, player, then the layers */
+@media (max-width: 900px) {
+  .tq { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: 'picks' 'player' 'head' 'strata'; max-width: 640px; min-height: 0; margin-inline: auto; }
+  /* the row scrolls inside itself; padding keeps the lifted cover and its shadow unclipped */
+  .tq-picks { overflow-x: auto; justify-content: safe center; gap: .75rem; padding: 8px 6px 12px; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .tq-pick { flex: 0 0 96px; }
+  .tq-player { justify-self: center; width: min(100% - 12px, 62svh * 9 / 16, 420px); margin-top: .8rem; }
+  .tq-head { margin-top: 2rem; }
+  .tq-make, .tq { width: 100%; }
+  .tq-make { max-width: 640px; margin-inline: auto; }
+}
+@media (max-width: 560px) {
+  /* a short header, so the first layer shows under the player */
+  .tq-head { align-items: flex-start; gap: .8rem; margin: 1.3rem 0 .6rem; padding-top: .6rem; }
+  .tq-mark { width: 76px; margin-top: .2rem; }
+  .tq-strata li { margin-left: calc(var(--d) * 6px); }
+  .tq-layer { grid-template-columns: 1fr; gap: .25rem; padding: .7rem .9rem .9rem; }
+  .tq-layer__tag { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; }
+  .tq-layer__text { font-size: 1rem; }
+  .tq-make__line { flex-direction: column; }
+  .tq-make li:not(:last-child)::after { width: 14px; margin: 0 .35rem; clip-path: polygon(0 3px, 8px 3px, 8px 0, 100% 50%, 8px 100%, 8px 4px, 0 4px); }
+  .tq-make .btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tq-pick img, .tq-layer, .tq-layer__label { transition: none; }
+}

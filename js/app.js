@@ -1,11 +1,13 @@
 import { renderAll, oklaImages, $ } from './render.js';
-import { renderDailies } from './dailies.js';
 import { mountElements } from './elements.js';
 import { mountSeams } from './seams.js';
 import { mountAmbient } from './ambient.js';
-import { Carousel, SwipeDeck } from './carousel.js';
-import { initNav, initCursor, initLightbox, initForm, initAuditForm } from './ui.js';
+import { SwipeDeck } from './carousel.js';
+import { initNav, initLightbox, initForm, initAuditForm } from './ui.js';
 import { initMotion } from './motion.js';
+import { mountFilms } from './films.js';
+import { mountHarness } from './harness.js';
+import { mountTabaqat } from './tabaqat.js';
 
 let heroApi = null;
 // proxy so motion can talk to the 3D scene before it has finished loading
@@ -15,14 +17,15 @@ const hero = {
 
 function boot() {
   renderAll();
-  renderDailies();
+  // each showcase fills its own host; one failing must not take the page down
+  [mountFilms, mountHarness, mountTabaqat].forEach((mount) => {
+    try { mount(); } catch (err) { console.error(err); }
+  });
   mountElements();
   mountSeams();
   mountAmbient();
-  new Carousel(document.querySelector('.case [data-carousel]'));
   new SwipeDeck($('#okla-deck'), oklaImages());
   initNav();
-  initCursor();
   initLightbox();
   initForm();
   initAuditForm();
@@ -32,15 +35,9 @@ function boot() {
 
 function scheduleHero() {
   if (navigator.connection?.saveData) return;
-  // three.js streams in while the cold open plays, so the shot is ready when the bars part
+  // three.js streams in after the page is already usable
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadHero, { once: true });
   else loadHero();
-}
-
-// the opening shot rolls the moment the cold open clears the frame
-function whenIntroDone(fn) {
-  if (!document.body.classList.contains('is-loading')) fn();
-  else document.addEventListener('intro:done', fn, { once: true });
 }
 
 async function loadHero() {
@@ -51,7 +48,7 @@ async function loadHero() {
     if (heroApi) {
       container.classList.add('is-live');
       container.closest('.hero')?.classList.add('has-3d');
-      whenIntroDone(heroApi.play);
+      heroApi.play();
     }
   } catch (err) {
     console.error('3D hero failed, keeping the static mascot:', err);

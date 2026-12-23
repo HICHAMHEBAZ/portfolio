@@ -1,9 +1,7 @@
-import { PROJECTS, DAILY_PROJECTS, PROFILE } from './data.js';
+import { PROJECTS, PROFILE } from './data.js';
 import { Carousel } from './carousel.js';
 import { $, slideNodes, el } from './render.js';
 import { showSent } from './confirm.js';
-
-const finePointer = window.matchMedia('(pointer: fine)').matches;
 
 export function initNav() {
   const nav = $('#nav');
@@ -44,40 +42,10 @@ export function initNav() {
       links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${entry.target.id}`));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['proof', 'method', 'dailies', 'offer', 'faq', 'writing'].forEach((id) => {
+  // sections without a nav link are watched too, so the last highlight clears on them
+  ['top', 'proof', 'films', 'ads-harness', 'tabaqat', 'method', 'offer', 'faq', 'writing', 'cta'].forEach((id) => {
     const s = document.getElementById(id);
     if (s) spy.observe(s);
-  });
-}
-
-export function initCursor() {
-  const cursor = $('#cursor');
-  const label = $('#cursor-label');
-  if (!finePointer || !cursor) return;
-  let x = -100; let y = -100; let cx = x; let cy = y;
-  let running = false;
-  const tick = () => {
-    cx += (x - cx) * 0.22;
-    cy += (y - cy) * 0.22;
-    cursor.style.transform = `translate(${cx}px, ${cy}px)`;
-    if (Math.abs(x - cx) + Math.abs(y - cy) < 0.1) {
-      running = false;
-      return;
-    }
-    requestAnimationFrame(tick);
-  };
-  window.addEventListener('pointermove', (e) => {
-    x = e.clientX; y = e.clientY;
-    if (!running) {
-      running = true;
-      requestAnimationFrame(tick);
-    }
-  }, { passive: true });
-  tick();
-  document.addEventListener('pointerover', (e) => {
-    const target = e.target.closest('[data-cursor]');
-    cursor.classList.toggle('is-label', !!target);
-    label.textContent = target ? target.dataset.cursor : '';
   });
 }
 
@@ -87,8 +55,7 @@ export function initLightbox() {
   let opener = null;
 
   const open = (id, startAt = 0) => {
-    // the work reel's projects, then the contact sheet's carousels
-    const p = PROJECTS.find((x) => x.id === id) || DAILY_PROJECTS.find((x) => x.id === id);
+    const p = PROJECTS.find((x) => x.id === id);
     if (!p) return;
     $('#lb-title').textContent = p.title;
     $('#lb-tag').textContent = [p.tag, p.year].filter(Boolean).join(' · ');
@@ -120,12 +87,17 @@ export function initForm() {
   const form = $('#contact-form');
   const error = $('#form-error');
 
-  // "Ask about this" on a service pre-selects the matching chip
-  document.querySelectorAll('[data-service]').forEach((a) => a.addEventListener('click', () => {
-    const map = { 'Social media content': 'Social media content', 'Campaign creative': 'Campaign creative', 'Marketing strategy': 'Marketing strategy', 'Ads that convert': 'Ads', 'Content pipelines': 'Content pipeline' };
-    const radio = form.querySelector(`input[value="${map[a.dataset.service]}"]`);
+  // a link with data-service pre-selects the matching chip; delegated because
+  // several of those links are rendered after this runs
+  const chips = {
+    'Social media content': 'Social media content', 'Campaign creative': 'Campaign creative', 'Marketing strategy': 'Marketing strategy',
+    'Ads that convert': 'Ads', 'Content pipelines': 'Content pipeline', 'AI films': 'AI film',
+  };
+  document.addEventListener('click', (e) => {
+    const service = e.target.closest('[data-service]')?.dataset.service;
+    const radio = service && form.querySelector(`input[value="${chips[service]}"]`);
     if (radio) radio.checked = true;
-  }));
+  });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();

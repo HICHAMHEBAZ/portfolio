@@ -1,4 +1,4 @@
-import { PROJECTS, SERVICES, PROCESS, FAQ, PROFILE, WRITING, NOISE_SIGNAL, WHATSAPP_TEXT, imgPath, thumbPath } from './data.js';
+import { PROJECTS, SERVICES, PROCESS, FAQ, PROFILE, WRITING, WHATSAPP_TEXT, imgPath } from './data.js';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -56,33 +56,15 @@ function renderWhatsApp() {
 }
 
 function renderCredits() {
-  const items = PROJECTS.map((p) => el('span', {}, [p.title, el('small', { text: p.tag })]));
-  $('#credits').append(...items, ...items.map((n) => {
-    const c = n.cloneNode(true);
-    c.setAttribute('aria-hidden', 'true');
-    return c;
-  }));
-}
-
-// Ch. 02: four columns of real posts, used as the "noise" the visitor scrolls past
-function renderNoise() {
-  const all = PROJECTS.flatMap((p) => p.gallery);
-  const cols = [0, 1, 2, 3].map((c) => el('div', { class: 'noise__col', 'data-col': c }, []));
-  all.forEach((file, i) => cols[i % 4].append(img(file, '', { src: thumbPath(file), width: '240', height: '240' })));
-  // repeat each column so it can travel without showing a gap
-  cols.forEach((col) => [...col.children].forEach((n) => col.append(n.cloneNode())));
-  $('#noise-feed').append(...cols);
-  // the turn: one post comes forward in focus while the rest of the feed falls away
-  $('#noise-feed').after(el('figure', { class: 'noise__signal', 'aria-hidden': 'true' }, [
-    img(NOISE_SIGNAL, ''), el('span', { class: 'noise__ring' }), el('span', { class: 'noise__ring' }),
-  ]));
+  $('#credits').replaceChildren(...PROJECTS.map((p) => el('span', {}, [p.title, el('small', { text: p.tag })])));
 }
 
 function renderReel() {
   const track = $('#work-track');
+  track.replaceChildren(); // drops the baked copy (scripts/bake.mjs)
   PROJECTS.forEach((p, i) => {
-    track.append(el('li', { class: 'frame' }, [
-      el('button', { 'data-open': p.id, 'data-cursor': 'View', 'aria-label': `Open ${p.title}, ${p.tag}` }, [
+    track.append(el('div', { class: 'frame' }, [
+      el('button', { 'data-open': p.id, 'aria-label': `Open ${p.title}, ${p.tag}` }, [
         el('div', { class: 'frame__img' }, [
           img(p.cover, '', { width: '800', height: '1000' }),
           el('span', { class: 'frame__no', text: String(i + 1).padStart(2, '0') }),
@@ -94,9 +76,8 @@ function renderReel() {
       ]),
     ]));
   });
-  $('#work-total').textContent = `/ ${String(PROJECTS.length).padStart(2, '0')}`;
-  track.append(el('li', { class: 'frame frame--end' }, [
-    el('p', { text: 'The next frame could be yours.' }),
+  track.append(el('div', { class: 'frame frame--end' }, [
+    el('p', { text: 'Yours could be next.' }),
     el('a', { class: 'btn btn--solid', href: '#cta' }, ['Start a project', svgUse('i-arrow')]),
   ]));
 }
@@ -110,19 +91,19 @@ function renderCaseStories() {
   document.querySelectorAll('[data-case]').forEach((host) => {
     const p = project(host.dataset.case);
     if (!p) return;
+    host.querySelector('.story-beats')?.remove(); // the baked copy
     host.append(
       el('dl', { class: 'story-beats' }, [
         el('div', {}, [el('dt', { text: 'The challenge' }), el('dd', { text: p.challenge })]),
         el('div', {}, [el('dt', { text: 'The idea' }), el('dd', { text: p.idea })]),
         el('div', {}, [el('dt', { text: 'My part' }), el('dd', { text: p.role.join(', ') })]),
       ]),
-      el('button', { class: 'btn btn--ghost', 'data-open': p.id, 'data-cursor': 'View' }, [`See all ${p.gallery.length} visuals`, svgUse('i-arrow')]),
+      el('button', { class: 'btn btn--ghost', 'data-open': p.id }, [`See all ${p.gallery.length} visuals`, svgUse('i-arrow')]),
     );
   });
-  $('#taf-track').append(...slideNodes(project('tafilalt').gallery, 'Tafilalt'));
   const wa3i = project('wa3i');
   $('#wa3i-fan').append(...wa3i.gallery.map((file, i) => el('button', {
-    'data-open': 'wa3i', 'data-fan': i, 'data-cursor': 'View', 'aria-label': `Open Wa3i Media slide ${i + 1}`,
+    'data-open': 'wa3i', 'data-fan': i, 'aria-label': `Open Wa3i Media slide ${i + 1}`,
   }, [img(file, '')])));
 }
 
@@ -131,70 +112,82 @@ export function oklaImages() {
 }
 
 function renderMethod() {
-  $('#process-steps').append(...PROCESS.map((s, i) => el('li', { class: 'step' }, [
+  $('#process-steps').replaceChildren(...PROCESS.map((s, i) => el('li', { class: 'step' }, [
     el('span', { class: 'step__n', text: String(i + 1).padStart(2, '0') }),
     el('h3', { text: s.step }),
     el('p', { text: s.text }),
   ])));
 }
 
+// deliverables fold away on phones and stay open, without a toggle, on wider screens
+function foldOnPhone(nodes) {
+  const phone = window.matchMedia('(max-width: 760px)');
+  const sync = () => nodes.forEach((n) => { n.open = !phone.matches; });
+  phone.addEventListener('change', sync);
+  sync();
+}
+
 function renderServices() {
-  $('#services-grid').append(...SERVICES.map((s) => el('li', { class: 'service' }, [
+  $('#services-grid').replaceChildren(...SERVICES.map((s) => el('li', { class: 'service' }, [
     el('span', { class: 'service__num', text: s.num, 'aria-hidden': 'true' }),
     el('h3', { text: s.title }),
     el('p', { text: s.text }),
-    el('ul', {}, s.deliverables.map((d) => el('li', { text: d }))),
-    el('p', { class: 'service__fit', text: `Good for: ${s.fit}` }),
+    el('details', { class: 'service__more' }, [
+      el('summary', { text: 'What you get' }),
+      el('ul', {}, s.deliverables.map((d) => el('li', { text: d }))),
+      el('p', { class: 'service__fit', text: `Good for: ${s.fit}` }),
+    ]),
     el('a', { class: 'service__cta', href: '#cta', 'data-service': s.title }, ['Ask about this', svgUse('i-arrow')]),
   ])));
+  foldOnPhone([...document.querySelectorAll('.service__more')]);
 }
 
-// Ch. 09: each subject is a cassette on the shelf; the reels turn with the scroll
+// Writing: each subject is a cassette on the shelf, a label and not a link
 const reel = () => el('span', { class: 'tape__reel' }, [el('i')]);
 
 function renderWriting() {
-  $('#tapes').append(...WRITING.map((w, i) => el('li', { class: 'tape' }, [
-    el('a', {
-      class: 'tape__link', href: w.url, target: '_blank', rel: 'noopener', 'data-cursor': 'Play',
-      'aria-label': `${w.title}: read on LinkedIn (opens in a new tab)`,
-    }, [
-      el('div', { class: 'tape__shell', 'aria-hidden': 'true' }, [
-        el('div', { class: 'tape__label' }, [
-          el('span', { class: 'tape__side', text: w.side }),
-          el('span', { class: 'tape__topic', text: `No. ${String(i + 1).padStart(2, '0')} · ${w.topic}` }),
-          el('span', { class: 'tape__title', text: w.title }),
-        ]),
-        el('div', { class: 'tape__window' }, [reel(), el('span', { class: 'tape__ribbon' }), reel()]),
-        el('span', { class: 'tape__foot' }),
+  $('#tapes').replaceChildren(...WRITING.map((w, i) => el('li', { class: 'tape' }, [
+    el('div', { class: 'tape__shell', 'aria-hidden': 'true' }, [
+      el('div', { class: 'tape__label' }, [
+        el('span', { class: 'tape__side', text: w.side }),
+        el('span', { class: 'tape__topic', text: `No. ${String(i + 1).padStart(2, '0')} · ${w.topic}` }),
+        el('span', { class: 'tape__title', text: w.title }),
       ]),
-      el('h3', { class: 'tape__h', text: w.title }),
-      el('p', { class: 'tape__hook', text: w.hook }),
-      el('span', { class: 'tape__play' }, [svgUse('i-play'), 'Read on LinkedIn']),
+      el('div', { class: 'tape__window' }, [reel(), el('span', { class: 'tape__ribbon' }), reel()]),
+      el('span', { class: 'tape__foot' }),
     ]),
+    el('h3', { class: 'sr-only', text: w.title }),
+    el('p', { class: 'tape__hook', text: w.hook }),
   ])));
 }
 
 function renderFaq() {
-  $('#faq-list').append(...FAQ.map((f) => el('details', { class: 'faq__item' }, [
+  $('#faq-list').replaceChildren(...FAQ.map((f) => el('details', { class: 'faq__item' }, [
     el('summary', {}, [f.q, el('i', { 'aria-hidden': 'true' })]),
     el('div', { class: 'faq__answer' }, [el('p', { text: f.a })]),
   ])));
 }
 
-// the carousel's giant numeral: each chapter's number stands behind its headline
+// the carousel's giant numeral: each section's number stands behind its headline, counted in page order
 function renderNumerals() {
-  document.querySelectorAll('section[data-chapter]:not(.hero)').forEach((section) => {
-    const head = section.querySelector('.chapter-head, .cta__head, .noise__copy');
+  document.querySelectorAll('section[data-chapter]:not(.hero)').forEach((section, i) => {
+    const head = section.querySelector('.chapter-head, .cta__head');
     if (!head) return;
-    const [num] = section.dataset.chapter.split('|');
-    head.prepend(el('span', { class: 'numeral', 'aria-hidden': 'true', text: num }));
+    head.prepend(el('span', { class: 'numeral', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }));
+  });
+}
+
+// one accent word per headline, in the section's hot colour
+function renderAccents() {
+  document.querySelectorAll('.h-display[data-accent]').forEach((h) => {
+    const words = h.textContent.trim().split(/(\s+)/);
+    h.replaceChildren(...words.map((w) => (w === h.dataset.accent ? el('span', { class: 'w--accent', text: w }) : w)));
   });
 }
 
 export function renderAll() {
   renderProfile();
   renderCredits();
-  renderNoise();
   renderReel();
   renderCaseStories();
   renderMethod();
@@ -202,4 +195,5 @@ export function renderAll() {
   renderServices();
   renderFaq();
   renderNumerals();
+  renderAccents();
 }

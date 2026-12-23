@@ -1,49 +1,52 @@
-/* ---------- CH 03: THE PROOF (pinned horizontal reel) ---------- */
-.proof__pin { height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 96px 0 2.5rem; }
-.proof .chapter-head { width: 100%; padding: 0 var(--gutter); margin-bottom: clamp(1.5rem, 4vh, 3rem); max-width: calc(var(--max) + 2 * var(--gutter)); }
-.proof .h-display { font-size: clamp(2.4rem, 1.2rem + 3.4vw, 5rem); max-width: 16ch; }
-.proof__meter { display: flex; align-items: center; gap: 1.2rem; margin-top: 1.6rem; }
-.proof__progress { flex: 1; height: 3px; background: var(--rule); }
-/* film leader: a cross-hair dial whose sector sweeps as the reel runs */
-.leader { display: inline-flex; align-items: center; gap: .6rem; font: 900 1.6rem/1 var(--font-display); color: var(--fg); }
-.leader svg { width: 44px; height: 44px; overflow: visible; rotate: -90deg; }
-.leader__ring { fill: var(--sun); stroke: var(--fg); stroke-width: 2.5; }
-.leader__cross { stroke: var(--fg); stroke-opacity: .3; stroke-width: 1; }
-/* a fat stroke on a half-radius circle draws a filled pie sector */
-.leader__sweep { fill: none; stroke: var(--hot); stroke-width: 17; stroke-dasharray: 1; stroke-dashoffset: var(--sweep, 1); }
-.leader__win { display: inline-block; overflow: hidden; padding: .1em 0; }
-.leader__win b { display: inline-block; font-weight: 400; min-width: 1.4ch; }
-.leader small { font: 600 .72rem var(--font-body); letter-spacing: .14em; color: var(--fg-dim); }
-.proof__progress i { display: block; height: 100%; background: var(--fg); transform: scaleX(0); transform-origin: left; }
-.reel { display: flex; gap: clamp(1.2rem, 2.4vw, 2.4rem); padding: 0 var(--gutter); width: max-content; will-change: transform; }
-.frame { width: clamp(250px, 24vw, 380px); flex: none; }
-.frame:nth-child(even) { margin-top: 2.5rem; }
+/* ---------- the work: a natively scrolling row ---------- */
+.proof__body { padding: clamp(80px, 8vw, 112px) 0 clamp(100px, 11vw, 156px); }
+.proof .chapter-head { width: 100%; padding: 0 var(--gutter); margin-bottom: clamp(1.5rem, 3vh, 2.2rem); max-width: calc(var(--max) + 2 * var(--gutter)); }
+/* the section orange is too light for this blue */
+.proof .h-display .w--accent { color: #8f2a00; }
+.proof .frame__meta p, .proof .frame__meta span { color: var(--fg); }
+.proof .h-display { font-size: clamp(2.4rem, 1.2rem + 2.8vw, 4.2rem); max-width: 18ch; }
+/* card widths leave the next card cut off at the edge: that is the scroll cue */
+.reel {
+  display: flex; align-items: flex-start; gap: clamp(1.2rem, 2.4vw, 2.4rem); padding: 6px var(--gutter) 24px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin; scrollbar-color: var(--fg) transparent;
+}
+.reel > * { scroll-snap-align: start; }
+.reel:focus-visible { outline-offset: -3px; }
+.frame { width: calc((100vw - 2 * var(--gutter)) / 3.3); flex: none; }
+@media (min-width: 1101px) { .frame { width: calc((100vw - 2 * var(--gutter)) / 4.45); } }
+@media (min-width: 1600px) { .frame { width: calc((100vw - 2 * var(--gutter)) / 5.45); } }
+.frame:nth-child(even) { margin-top: 1.6rem; }
 .frame button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
 /* each frame is a hero prop: ink outline, hard cel shadow, graded into the wash until you look at it */
 .frame__img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: var(--land-near); outline: var(--outline) solid var(--fg); box-shadow: 10px 12px 0 var(--land-near); }
-/* scale and the scroll parallax are GSAP's (motion.js proofReel), so hover only drops the duotone */
-.frame__img img { width: 100%; height: 100%; object-fit: cover; filter: var(--dt); will-change: transform; transition: filter var(--t-base); }
+/* hover only drops the duotone */
+.frame__img img { width: 100%; height: 100%; object-fit: cover; filter: var(--dt); transition: filter var(--t-base); }
 .frame button:hover .frame__img img, .frame button:focus-visible .frame__img img { filter: none; }
 .frame__no { position: absolute; top: .8rem; left: .8rem; padding: .3rem .5rem; border-radius: var(--radius); font: 900 1rem/1 var(--font-display); background: var(--fg); color: var(--kicker); }
 .frame__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1.3rem; padding-top: .8rem; border-top: 1px solid var(--rule); }
-.frame__meta h3 { font: 800 1.6rem/1.05 var(--font-display); letter-spacing: -.015em; }
+.frame__meta h3 { font: 800 1.3rem/1.1 var(--font-display); letter-spacing: -.015em; }
 .frame__meta p { margin: .3rem 0 0; font-size: .82rem; color: var(--fg-dim); }
 .frame__meta span { font-size: .8rem; color: var(--fg-dim); }
-.frame--end { align-self: center; display: grid; gap: 1.4rem; padding: 2.4rem; background: var(--land-near); color: var(--paper); --fg: var(--paper); --bg: var(--land-near); border-radius: var(--radius); outline: var(--outline) solid var(--fg); }
-.frame--end p { margin: 0; font: italic 800 2rem/1.08 var(--font-display); }
+.frame--end { align-self: center; display: grid; gap: 1.2rem; padding: 1.8rem; background: var(--land-near); color: var(--paper); --fg: var(--paper); --bg: var(--land-near); border-radius: var(--radius); outline: var(--outline) solid var(--fg); }
+.frame--end p { margin: 0; font: italic 800 1.7rem/1.1 var(--font-display); }
 
 /* ---------- case scenes ---------- */
-.case { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding: var(--section) var(--gutter); overflow: hidden; }
+.case { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(3.5rem, 8vh, 6rem) var(--gutter); overflow: hidden; }
 .case--flip .case__media { order: 2; }
 .case__media { position: relative; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-items: center; }
 .case__story { max-width: 560px; }
-.case__story .h-display { font-size: clamp(2.4rem, 1.2rem + 3.2vw, 4.6rem); margin-bottom: 2rem; }
-.story-beats { display: grid; gap: 1.4rem; margin: 0 0 2rem; }
-.story-beats div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
-.story-beats dt { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; padding-top: .3rem; }
+.case__story .h-display { font-size: clamp(2.2rem, 1.2rem + 2.6vw, 3.8rem); margin-bottom: 1.4rem; }
+.story-beats { display: grid; gap: 1rem; margin: 0 0 1.5rem; }
+.story-beats div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding-top: .8rem; border-top: 1px solid var(--rule); }
+.story-beats dt { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; padding-top: .3rem; }
 .story-beats dd { margin: 0; font-size: 1.02rem; }
-.case { padding-bottom: calc(var(--section) + var(--land-room) * .6); }
-.case .carousel__slide { width: clamp(220px, 24vw, 340px); aspect-ratio: 4 / 5; outline: var(--outline) solid var(--land-near); outline-offset: -1px; box-shadow: 10px 12px 0 var(--land-near); }
+/* the last button ends above the ridges (their height follows the width) */
+.case { padding-bottom: clamp(72px, 11vw, 180px); }
+/* the whole grid as one prop, sized by height so the case fits one screen */
+.case__grid { justify-self: center; width: min(100%, calc(min(66vh, 620px) * 1400 / 1789)); padding: 0; border: 0; border-radius: var(--radius); background: var(--land-near); outline: var(--outline) solid var(--land-near); box-shadow: 10px 12px 0 var(--land-near); }
+.case__grid img { width: 100%; border-radius: var(--radius); }
+.case__grid:focus-visible { outline: var(--outline) solid var(--fg); outline-offset: 5px; }
 
 .deck { position: relative; width: min(100%, 460px); aspect-ratio: 1; margin: 0 auto; touch-action: pan-y; grid-column: 1 / -1; }
 .deck__card { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius); background: var(--land-near); outline: var(--outline) solid var(--land-near); box-shadow: 10px 12px 0 var(--land-near); cursor: grab; user-select: none; will-change: transform; transition: transform var(--t-base) var(--ease); }
@@ -52,7 +55,11 @@
 .deck-hint { font-size: .82rem; color: var(--fg-dim); }
 
 .fan { position: relative; height: clamp(340px, 36vw, 500px); grid-column: 1 / -1; }
-.fan button { position: absolute; top: 50%; left: 50%; width: 56%; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: var(--land-near); outline: var(--outline) solid var(--land-near); box-shadow: 10px 12px 0 var(--land-near); transition: box-shadow var(--t-base); }
+.fan button { position: absolute; top: 50%; left: 50%; width: 50%; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: var(--land-near); outline: var(--outline) solid var(--land-near); box-shadow: 10px 12px 0 var(--land-near); transition: box-shadow var(--t-base); }
+/* the fan rests spread: left card, raised middle, right card */
+.fan button:nth-child(1) { transform: translate(-94%, calc(-50% + 12px)) rotate(-9deg); }
+.fan button:nth-child(2) { transform: translate(-50%, calc(-50% - 16px)); z-index: 2; }
+.fan button:nth-child(3) { transform: translate(-6%, calc(-50% + 12px)) rotate(9deg); }
 .fan button img { width: 100%; height: 100%; object-fit: cover; }
 
 @media (max-width: 960px) {
@@ -60,12 +67,11 @@
   .case--flip .case__media { order: 0; }
 }
 @media (max-width: 760px) {
-  .proof__pin { height: auto; padding: var(--section) 0; }
-  .proof__meter { display: none; }
-  .reel { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: none; }
-  .reel > * { scroll-snap-align: start; }
-  .frame { width: 78vw; }
+  .proof__body { padding: 80px 0 var(--section); }
+  .reel { scrollbar-width: none; }
+  .frame { width: 60vw; }
   .frame:nth-child(even) { margin-top: 0; }
   .frame__img img { filter: none; }
   .story-beats div { grid-template-columns: 1fr; gap: .3rem; }
 }
+.case[data-grade="magenta"] .w--accent { color: #82106a; }

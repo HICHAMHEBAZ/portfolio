@@ -39,7 +39,7 @@
   --text-body: clamp(1rem, .96rem + .2vw, 1.12rem);
 
   --gutter: clamp(1.25rem, .5rem + 3.5vw, 4rem);
-  --section: clamp(6rem, 3rem + 9vw, 12rem);
+  --section: clamp(4rem, 2rem + 6vw, 8rem);
   --max: 1360px;
   --radius: 4px;
   --outline: 3px; /* the ink line on hero props, scaled down from the 6-7px slide line */
