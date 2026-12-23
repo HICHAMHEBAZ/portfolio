@@ -1,4 +1,4 @@
-import { $, el } from './render.js';
+import { $, el, whenNear } from './render.js';
 import { EPISODES } from './tabaqat-data.js';
 
 const STEPS = ['Sources', 'Script', 'Voice', 'Footage', 'Graphics', 'Edit'];
@@ -38,7 +38,7 @@ export function mountTabaqat() {
   function seek(start) {
     pending = start;
     if (video.readyState >= 1) { jump(); return; }
-    // preload stays "none" until the visitor asks, so ask for the file now
+    // the file may not be on its way yet, so ask for it now
     if (video.networkState !== HTMLMediaElement.NETWORK_LOADING) {
       video.preload = 'auto';
       video.load();
@@ -94,6 +94,8 @@ export function mountTabaqat() {
     pipeline(),
   );
   show(EPISODES[0]);
+  // only the opening of the first episode; the rest waits for the visitor
+  whenNear(video, () => { if (video.preload === 'none') video.preload = 'metadata'; });
 }
 
 // scrolls the covers' own row, never the page

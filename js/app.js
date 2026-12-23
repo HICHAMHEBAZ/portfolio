@@ -1,7 +1,7 @@
 import { renderAll, oklaImages, $ } from './render.js';
 import { mountElements } from './elements.js';
 import { mountSeams } from './seams.js';
-import { mountAmbient } from './ambient.js';
+import { mountAmbient, liveWhileVisible } from './ambient.js';
 import { SwipeDeck } from './carousel.js';
 import { initNav, initLightbox, initForm, initAuditForm } from './ui.js';
 import { initMotion } from './motion.js';
@@ -24,6 +24,7 @@ function boot() {
   mountElements();
   mountSeams();
   mountAmbient();
+  liveWhileVisible();
   new SwipeDeck($('#okla-deck'), oklaImages());
   initNav();
   initLightbox();

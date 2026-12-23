@@ -1,4 +1,4 @@
-// Chapter seams: static paper-cut dust that joins one section's colour to the next.
+// Chapter seams: paper-cut dust that joins one section's colour to the next.
 // The artwork lives in js/seam-art.js; this only mounts it.
 import { buildSeam, seamSky } from './seam-art.js';
 

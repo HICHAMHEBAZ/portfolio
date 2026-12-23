@@ -1,5 +1,5 @@
 // Films: the lead film with its "score" (shots lined up under it), then a row of ten more.
-import { $, el, svgUse } from './render.js';
+import { $, el, svgUse, whenNear } from './render.js';
 import { LEAD, SHOTS, FILMS, poster, clip } from './films-data.js';
 
 const PHONE = '(max-width: 759px)';
@@ -77,6 +77,7 @@ function shotTabs() {
 
 function buildLead() {
   const film = video({ src: clip(LEAD.id), poster: poster(LEAD.id), width: '854', height: '480', 'aria-label': `${LEAD.title}, concept film` });
+  whenNear(film, () => { film.preload = 'auto'; }); // under 1 MB, so play starts at once
   const columns = SHOTS.map(shotColumn);
   const tabs = shotTabs();
   const labels = el('div', { class: 'score__labels', 'aria-hidden': 'true' },
@@ -152,7 +153,7 @@ function bindScore(film, score, columns, tabs) {
   const seek = (i) => {
     if (film.readyState) film.currentTime = SHOTS[i].start;
     else {
-      // preload stays "none" until the visitor asks, so ask for the file now
+      // the file may not be on its way yet, so ask for it now
       pending = SHOTS[i].start;
       if (film.networkState !== HTMLMediaElement.NETWORK_LOADING) {
         film.preload = 'auto';

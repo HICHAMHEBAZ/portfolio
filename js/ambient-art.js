@@ -1,5 +1,5 @@
 // Ambient scenery for each section, in the "Erghad Afewo" grammar: one light
-// source, a low wide horizon, a few silhouettes, big empty colour. All of it is still:
+// source, a low wide horizon, a few silhouettes, big empty colour. It moves gently while on screen (css/motion.css):
 //   proof   - road blue: a high sun, a walker on the far ridge
 //   tafilalt- magenta dusk: low coral sun, an acacia on the ridge
 //   okla    - night green: the black eclipse sun, steam off the plate
@@ -10,7 +10,7 @@
 //   faq     - amber: one figure resting on a mound, looking at the horizon
 //   cta     - eclipse: the ⵣ drawn in stars, a flock crossing the ringed sun
 // Built from constants only (no user input), so innerHTML is safe here.
-import { rng } from './seam-art.js';
+import { rng, twinkle } from './seam-art.js';
 import { land, sun, haze, figure, sitter, acacia, tent, moundPath } from './film-props.js';
 
 const vars = (o) => Object.entries(o).map(([k, v]) => `--${k}:${v}`).join(';');
@@ -31,7 +31,7 @@ export const duskSun = () => `
 function wisps() {
   return [0, 1, 2].map((i) => {
     const x = 70 + i * 70;
-    return `<path class="wisp" d="M${x} 400 C${x - 40} 330 ${x + 50} 290 ${x + 10} 220 S${x - 30} 120 ${x + 20} 30"/>`;
+    return `<path class="wisp wisp--${i}" d="M${x} 400 C${x - 40} 330 ${x + 50} 290 ${x + 10} 220 S${x - 30} 120 ${x + 20} 30"/>`;
   }).join('');
 }
 
@@ -70,8 +70,8 @@ function stars(seed, n, h = 600) {
   const dots = Array.from({ length: n }, () => {
     rnd(); rnd(); // two draws kept so the stars stay where they were
     return `<circle cx="${(rnd() * 1000).toFixed(0)}" cy="${(rnd() * h).toFixed(0)}" r="${(0.6 + rnd() * 1.4).toFixed(1)}"/>`;
-  }).join('');
-  return `<svg class="stars" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"><g fill="var(--sun)">${dots}</g></svg>`;
+  });
+  return `<svg class="stars" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"><g fill="var(--sun)">${twinkle(dots)}</g></svg>`;
 }
 
 export const tentNight = () => `
@@ -110,7 +110,7 @@ export function finale() {
     const side = i % 2 ? -1 : 1;
     const x = 300 - row * 34 + rnd() * 10;
     const y = 120 + side * row * 18 + rnd() * 10;
-    return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${(0.8 + rnd() * 0.5).toFixed(2)})"><path d="M-18 0 Q-9 -10 0 0 Q9 -10 18 0 Q9 -4 0 4 Q-9 -4 -18 0Z"/></g>`;
+    return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${(0.8 + rnd() * 0.5).toFixed(2)})"><path class="bird bird--${i % 3}" d="M-18 0 Q-9 -10 0 0 Q9 -10 18 0 Q9 -4 0 4 Q-9 -4 -18 0Z"/></g>`;
   }).join('');
   return `${stars(83, 50, 380)}${yaz()}<div class="flock"><svg viewBox="0 0 340 240"><g fill="var(--land-near)">${birds}</g></svg></div>`;
 }

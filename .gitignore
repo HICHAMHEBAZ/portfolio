@@ -1,2 +1,4 @@
 # local session notes, never publish
 .claude/handoff/
+# local Cloudflare test files
+.wrangler/

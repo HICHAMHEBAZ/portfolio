@@ -15,6 +15,17 @@ export function el(tag, props = {}, children = []) {
   return node;
 }
 
+// Runs once when a block is about one screen away. Skipped when the visitor saves data.
+export function whenNear(node, run) {
+  if (navigator.connection?.saveData || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    run();
+  }, { rootMargin: '100% 0px' });
+  io.observe(node);
+}
+
 export const svgUse = (id) => {
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
@@ -25,7 +36,10 @@ export const svgUse = (id) => {
   return svg;
 };
 
-const img = (file, alt = '', extra = {}) => el('img', { src: imgPath(file), alt, loading: 'lazy', decoding: 'async', draggable: 'false', ...extra });
+// widths of the two copies; the Dactylo banner is wide and shown cropped to its height
+const widths = (file) => (file === 'dactylo.webp' ? [960, 1600] : [480, 800]);
+// the browser picks the 480px copy (scripts/make-sizes.py) when that is sharp enough
+const img = (file, alt = '', extra = {}) => el('img', { sizes: '(max-width: 760px) 80vw, 480px', srcset: `${imgPath(`w480/${file}`)} ${widths(file)[0]}w, ${imgPath(file)} ${widths(file)[1]}w`, src: imgPath(file), alt, loading: 'lazy', decoding: 'async', draggable: 'false', ...extra });
 const project = (id) => PROJECTS.find((p) => p.id === id);
 
 function renderProfile() {
@@ -66,7 +80,7 @@ function renderReel() {
     track.append(el('div', { class: 'frame' }, [
       el('button', { 'data-open': p.id, 'aria-label': `Open ${p.title}, ${p.tag}` }, [
         el('div', { class: 'frame__img' }, [
-          img(p.cover, '', { width: '800', height: '1000' }),
+          img(p.cover, '', { width: '800', height: '1000', sizes: p.cover === 'dactylo.webp' ? '960px' : '(max-width: 760px) 70vw, 320px' }),
           el('span', { class: 'frame__no', text: String(i + 1).padStart(2, '0') }),
         ]),
         el('div', { class: 'frame__meta' }, [
@@ -83,7 +97,7 @@ function renderReel() {
 }
 
 export function slideNodes(gallery, title) {
-  return gallery.map((file, i) => el('div', { class: 'carousel__slide', role: 'group', 'aria-roledescription': 'slide' }, [img(file, `${title}, visual ${i + 1}`)]));
+  return gallery.map((file, i) => el('div', { class: 'carousel__slide', role: 'group', 'aria-roledescription': 'slide' }, [img(file, `${title}, visual ${i + 1}`, { sizes: '1600px' })]));
 }
 
 // challenge -> idea -> what I made: the story beats under each case title

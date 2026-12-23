@@ -1,5 +1,5 @@
 // Motion is deliberately small: one shared reveal for section blocks and a glide for
-// in-page links. The hero entrance is plain CSS (css/base.css); scenery is still.
+// in-page links. The hero entrance is plain CSS (css/base.css); scenery loops are css/motion.css.
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const BLOCKS = [

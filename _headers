@@ -1,0 +1,6 @@
+# Photos keep for a week in the visitor's browser, then refresh in the background.
+# To replace a photo at once, give it a new file name.
+/assets/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/favicon.svg
+  Cache-Control: public, max-age=604800

@@ -1,0 +1,72 @@
+/* ---------- scenery in motion ----------
+   Slow loops on the backdrops only, never on text or work. Each scene moves only
+   while it is on screen (.is-live, js/ambient.js), and not at all when the visitor
+   asks their device for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.amb, .seam, .road, .cta__ridges):not(.is-live) * { animation-play-state: paused; }
+  .amb:not(.is-live) .s-sun::before { animation-play-state: paused; }
+
+  /* clouds between scenes: each bank slides at its own pace */
+  .seam__bank { animation: bank 16s ease-in-out infinite alternate; }
+  .seam__bank[data-depth="1"] { animation-duration: 13s; animation-direction: alternate-reverse; }
+  .seam__bank[data-depth="2"] { animation-duration: 11s; }
+  .seam__bank[data-depth="3"] { animation-duration: 9s; animation-direction: alternate-reverse; }
+  .seam__birds { animation: glide 26s linear infinite alternate; }
+
+  /* birds and stars */
+  .bird { transform-box: fill-box; transform-origin: center; animation: flap .5s ease-in-out infinite alternate; }
+  .bird--1 { animation-delay: -.2s; animation-duration: .58s; }
+  .bird--2 { animation-delay: -.35s; animation-duration: .44s; }
+  .tw { animation: twinkle 3.4s ease-in-out infinite alternate; }
+  .tw--1 { animation-delay: -1.2s; animation-duration: 4.3s; }
+  .tw--2 { animation-delay: -2.6s; animation-duration: 2.7s; }
+  .yaz__star { animation: twinkle 3s ease-in-out infinite alternate; }
+  .yaz__star:nth-of-type(even) { animation-delay: -1.5s; }
+  .flock { animation: flock 22s ease-in-out infinite alternate; }
+
+  /* light and air */
+  .s-sun::before { animation: breathe 6s ease-in-out infinite alternate; }
+  .s-haze { animation: drift 14s ease-in-out infinite alternate; }
+  .s-haze:nth-of-type(even) { animation-direction: alternate-reverse; }
+  .wisp { animation: steam 5s ease-in-out infinite; }
+  .wisp--1 { animation-delay: -1.7s; }
+  .wisp--2 { animation-delay: -3.3s; }
+
+  /* props */
+  .q { animation: sway 5s ease-in-out infinite alternate; }
+  .q:nth-child(even) { animation-duration: 6.5s; animation-direction: alternate-reverse; }
+  .s-flag { transform-box: fill-box; transform-origin: left center; animation: flag 1.4s ease-in-out infinite alternate; }
+  .s-lamp { animation: lamp 3.2s steps(1) infinite; }
+  .camel { animation: trek 190s linear infinite; }
+  .camel--0 { animation-delay: -97.9s; }
+  .camel--1 { animation-delay: -102.9s; }
+  .camel--2 { animation-delay: -107.9s; }
+
+  /* the convoy drives in once, then idles over the road */
+  .road__convoy { translate: -70vw 0; }
+  .was-seen .road__convoy { translate: 0 0; transition: translate 3.2s cubic-bezier(.16, .8, .3, 1); }
+  .road__trail { clip-path: inset(0 100% 0 0); }
+  .was-seen .road__trail { clip-path: inset(0); transition: clip-path 3.2s cubic-bezier(.16, .8, .3, 1); }
+  .truck { animation: bump .34s ease-in-out infinite alternate; }
+  .road-dust { animation: dust 3.5s ease-in-out infinite alternate; }
+
+  .status i { animation: ping 2.4s ease-out infinite; }
+  .tape:hover .tape__reel i { animation: spin 1.6s linear infinite; }
+}
+@keyframes bank { from { transform: translateX(-1.6%); } to { transform: translateX(1.6%); } }
+@keyframes glide { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+@keyframes flap { to { transform: scaleY(-.5); } }
+@keyframes twinkle { to { opacity: .25; } }
+@keyframes flock { from { transform: translate(0, 0); } to { transform: translate(9vw, -26px); } }
+@keyframes breathe { from { transform: scale(.94); } to { transform: scale(1.1); } }
+@keyframes drift { from { transform: translateX(-3vw); } to { transform: translateX(4vw); } }
+@keyframes steam { 0%, 100% { transform: translateY(14px); opacity: .25; } 50% { transform: translateY(-14px); opacity: .6; } }
+@keyframes sway { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes flag { to { transform: scaleX(.72) skewY(8deg); } }
+@keyframes lamp { 0%, 100% { opacity: 1; } 41% { opacity: .82; } 45% { opacity: 1; } 77% { opacity: .9; } 81% { opacity: 1; } }
+/* the points of the near ridge in js/elements.js, so the feet stay on the slope */
+@keyframes trek { 0% { transform: translate(-53px, 218px); } 2.63% { transform: translate(-13px, 218px); } 12.50% { transform: translate(137px, 183px); } 21.71% { transform: translate(277px, 214px); } 30.26% { transform: translate(407px, 174px); } 39.47% { transform: translate(547px, 218px); } 48.68% { transform: translate(687px, 182px); } 59.21% { transform: translate(847px, 222px); } 68.42% { transform: translate(987px, 188px); } 78.29% { transform: translate(1137px, 224px); } 88.16% { transform: translate(1287px, 190px); } 97.37% { transform: translate(1427px, 210px); } 100% { transform: translate(1467px, 210px); } }
+@keyframes bump { to { transform: translateY(-1.6px); } }
+@keyframes dust { from { transform: translateX(-14px); opacity: .55; } to { transform: translateX(10px); opacity: .9; } }
+@keyframes ping { from { box-shadow: 0 0 0 0 rgb(120 200 60 / .7); } 70%, to { box-shadow: 0 0 0 8px transparent; } }
+@keyframes spin { to { rotate: 360deg; } }

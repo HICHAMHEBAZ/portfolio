@@ -109,6 +109,9 @@ function sunLayer(kind) {
   return layer('seam__sun', `<g transform="translate(720 120)"><circle r="130" fill="#fefecb" opacity=".4" filter="url(#soft)"/><circle r="82" fill="#fefecb"/></g>`);
 }
 
+// stars blink in three groups, so a whole sky costs three animations
+export const twinkle = (dots) => [0, 1, 2].map((g) => `<g class="tw tw--${g}">${dots.filter((_, i) => i % 3 === g).join('')}</g>`).join('');
+
 function starsLayer() {
   const rnd = rng(7);
   const dots = Array.from({ length: 70 }, (_, i) => {
@@ -116,7 +119,7 @@ function starsLayer() {
     rnd();
     return `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * 180).toFixed(0)}" r="${r}"/>`;
   });
-  return layer('seam__stars', `<g fill="#fefecb">${dots.join('')}</g>`);
+  return layer('seam__stars', `<g fill="#fefecb">${twinkle(dots)}</g>`);
 }
 
 function birdsLayer(color) {
@@ -126,7 +129,7 @@ function birdsLayer(color) {
     const y = 50 + rnd() * 110;
     const s = 0.6 + rnd() * 0.9;
     rnd();
-    return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><path d="M-18 0 Q-9 -10 0 0 Q9 -10 18 0 Q9 -4 0 4 Q-9 -4 -18 0Z"/></g>`;
+    return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><path class="bird bird--${i % 3}" d="M-18 0 Q-9 -10 0 0 Q9 -10 18 0 Q9 -4 0 4 Q-9 -4 -18 0Z"/></g>`;
   });
   return layer('seam__birds', `<g fill="${color}">${birds.join('')}</g>`);
 }
