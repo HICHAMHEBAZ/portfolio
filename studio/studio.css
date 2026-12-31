@@ -1,0 +1,108 @@
+/* Job application page: navy head, cream body, amber action. Colours and type come from ../css/tokens.css */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:var(--film-indigo);--text:#1d142c;--soft:#5b5068;--line:#e3d5bd;--card:#fffaf2;--side:max(var(--gutter),(100% - 1120px)/2)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:var(--font-body);font-size:1.0625rem;line-height:1.55;background:var(--paper);color:var(--text)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(2rem,1.3rem + 2.7vw,3.4rem)}
+h2{font-size:clamp(1.7rem,1.3rem + 1.5vw,2.5rem);margin-bottom:1rem}
+em{font-style:normal;color:var(--film-amber)}
+p{text-wrap:pretty}
+a{color:inherit}
+ol,ul{list-style:none}
+a:focus-visible,video:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+.navy{background:var(--navy);color:var(--film-cream);padding:1.25rem var(--side) 2.25rem}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem;font-weight:700}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+header p{margin-top:.9rem;max-width:56ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--film-amber);color:var(--text);padding:.7rem 1.3rem;border-radius:var(--radius);font-weight:700;text-decoration:none;white-space:nowrap}
+.btn.small{min-height:44px;padding:.5rem 1rem;font-size:.95rem}
+.btn.ghost{background:none;color:inherit;border:2px solid currentColor}
+.btn.off{background:none;color:var(--soft);border:2px dashed currentColor;cursor:not-allowed}
+.btn.off:hover{text-decoration:none}
+.text .open{margin-top:1.1rem}
+.btn:hover,.next:hover{text-decoration:underline;text-underline-offset:.2em}
+
+/* one part = short text beside its visual */
+.part{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:1.75rem 3rem;align-items:center}
+section{padding:2.5rem var(--side)}
+section+section{border-top:1px solid var(--line)}
+.text p+p{margin-top:.75rem}
+.next{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin-top:.75rem;font:600 1.3rem var(--font-display);color:var(--navy);text-decoration:none}
+.next svg{width:1.1rem;flex:none}
+.next svg,.arrow{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note{font-size:.9rem;color:var(--soft);margin-top:.6rem}
+.navy .note{color:inherit}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+video{width:100%;display:block;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--night)}
+.wides{display:grid;grid-template-columns:1fr 1fr;gap:1rem .75rem}
+.wides video{aspect-ratio:16/9}
+.wides .big{grid-column:1/-1}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figcaption{font-weight:600;font-size:.95rem;margin-top:.4rem}
+
+/* Diagrams. Track, badge and card geometry adapted from Astryx (Stepper "on-track", Badge, Card),
+   github.com/facebook/astryx, MIT, Copyright (c) Meta Platforms, Inc. and affiliates.
+   Ported to plain CSS: 4px track, 16px node, 8px label gap, 20px pill, 12px card radius, 4px spacing steps. */
+.track li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .5rem;align-items:start;padding:0 0 1rem 1.75rem}
+.track li:last-child{padding-bottom:0}
+.track li::before{content:"";position:absolute;left:6px;top:.8rem;bottom:-.8rem;width:4px;background:var(--rail,#cfc3e0)}
+.track li:last-child::before{display:none}
+.track li::after{content:"";position:absolute;left:0;top:.3rem;width:16px;height:16px;border-radius:99px;background:var(--node,var(--navy))}
+.track .human::after{background:var(--film-amber);box-shadow:0 0 0 2px var(--text)}
+.track b{line-height:1.45}
+.track span{grid-column:1/-1;font-size:.95rem;line-height:1.35}
+.track i{grid-area:1/2;font-style:normal;font-size:.8rem;font-weight:600;line-height:20px;height:20px;margin-top:2px;padding:0 .5rem;border-radius:99px;background:#e4e2f3;color:var(--navy);white-space:nowrap}
+.track .human i{background:var(--film-amber);color:var(--text)}
+.across{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr)}
+.across li,.across li:last-child{display:block;padding:1.6rem .25rem 0;text-align:center}
+.across b{font-size:1rem}
+.across li::before{left:50%;right:-50%;width:auto;height:4px;top:6px;bottom:auto}
+.across li::after{left:calc(50% - 8px);top:0}
+
+.flow{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:.6rem;align-items:center;background:var(--navy);color:var(--film-cream);border-radius:16px;padding:1.25rem}
+.wide{grid-column:1/-1}
+.lane{align-self:stretch;background:var(--card);color:var(--text);border-radius:12px;padding:1rem}
+.lane h3{font-size:1.25rem;margin-bottom:.8rem;color:var(--navy)}
+.lane i{grid-area:auto/1/auto/-1;justify-self:start;margin-top:.35rem}
+.lane li{padding-bottom:1.25rem}
+.arrow{width:24px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,200px);gap:1rem;align-items:center}
+.pair .track{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.25rem}
+.credits{grid-column:1/-1;font-size:.9rem;color:var(--soft)}
+.credits summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:.2em}
+.credits p{max-width:80ch;margin-bottom:.6rem}
+
+footer .part{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:1.5rem}
+.ask h3{font-size:1.7rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.school{grid-column:1/-1;border-top:1px solid rgb(254 254 203/.25);padding-top:1.25rem}
+.school h3{font-size:1.15rem;margin-bottom:.6rem}
+.school ul{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem 1.5rem;font-size:.95rem}
+.school b{display:block}
+
+@media(max-width:960px){
+  .part,footer .part{grid-template-columns:minmax(0,1fr)}
+  /* one column: text, visual, then the line that leads to the next part */
+  section .text{display:contents}
+  section .text>*{margin:0 0 -.75rem}
+  section .text p+p{margin-top:0}
+  section .text .open{margin-top:0}
+  section .text .next{order:1;margin:-.5rem 0 0}
+  .school ul{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  section{padding-block:2rem}
+  .reels{grid-template-columns:repeat(3,62%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--gutter)*-1);padding-right:var(--gutter)}
+  .reels figure{scroll-snap-align:start}
+  .flow{grid-template-columns:1fr;justify-items:center;padding:.9rem}
+  .lane{width:100%}
+  .lane i{grid-area:1/2;justify-self:auto;margin-top:2px}
+  .arrow{transform:rotate(90deg)}
+  .across{grid-template-columns:repeat(3,1fr);row-gap:1rem}
+  .across li:nth-child(3)::before{display:none}
+  .pair{grid-template-columns:1fr 1fr}
+  .pair .track{grid-column:1/-1}
+  .pair figure{align-self:start}
+}
